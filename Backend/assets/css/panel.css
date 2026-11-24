@@ -158,15 +158,6 @@ table.tbl { width: 100%; border-collapse: collapse; margin-top: 6px; }
 /* Form tanggal tersembunyi (dipicu lewat tombol Tanggal) */
 .date-form-hidden { position: absolute; right: 0; top: 100%; width: 1px; height: 1px; margin: 0; }
 .date-form-hidden input[type="date"] { width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
-.date-wrap { position: relative; display: inline-block; margin: 0; }
-.date-overlay {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0; cursor: pointer; border: 0; padding: 0;
-}
-.date-overlay::-webkit-calendar-picker-indicator {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  cursor: pointer;
-}
 
 /* ========================================= */
 /* RESPONSIVE (MOBILE / TABLET)              */

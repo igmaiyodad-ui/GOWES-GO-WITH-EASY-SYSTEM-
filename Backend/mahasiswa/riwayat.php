@@ -11,7 +11,9 @@ try {
     $sql = "SELECT p.*, s.kode_qr, sh.nama_shelter FROM peminjaman p
             JOIN sepeda s ON p.id_sepeda = s.id_sepeda JOIN shelter sh ON s.id_shelter = sh.id_shelter
             WHERE p.id_peminjam = :id_peminjam AND p.waktu_kembali IS NOT NULL ORDER BY p.waktu_mulai DESC";
-    $stmt = $pdo->prepare($sql); $stmt->execute(['id_peminjam' => $id_peminjam]); $riwayat = $stmt->fetchAll();
+    $stmt = $pdo->prepare($sql); 
+    $stmt->execute(['id_peminjam' => $id_peminjam]); 
+    $riwayat = $stmt->fetchAll();
 } catch (PDOException $e) { die("Error: " . $e->getMessage()); }
 
 $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des'];
@@ -26,7 +28,7 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
   <link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css"><link rel="stylesheet" href="../assets/css/loader.css">
 </head>
-<body class="user ">
+<body class="user">
   <header class="topbar">
     <a class="brand" href="dashboard.php"><img src="../img/logo.png" alt="GOWES"></a>
     <nav class="topnav">
@@ -38,8 +40,8 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
     <a href="profil.php" class="user-pill-btn logged-in" title="Buka Profil" style="text-decoration: none;"><span><?= htmlspecialchars($nama_user) ?></span><div class="avatar-sm"><?= $inisial ?></div></a>
   </header>
 
-  <main class="page ">
-    <div class="col ">
+  <main class="page">
+    <div class="col">
       <a class="back d-only" href="profil.php">‹ Kembali</a>
       <h1 class="title" style="margin-top: 0;">Riwayat Peminjaman</h1>
       
@@ -49,6 +51,8 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
                   $timestamp = strtotime($row['waktu_mulai']);
                   $tanggal = date('d', $timestamp) . ' ' . $bulan_indo[(int)date('m', $timestamp)] . ' ' . date('Y', $timestamp);
                   $jam_kembali = date('H.i', strtotime($row['waktu_kembali'])) . ' WIB';
+                  
+                  // Cek status keterlambatan
                   $is_terlambat = ($row['status_keterlambatan'] === 'Terlambat');
                   $chip_class = $is_terlambat ? 'chip-bad' : 'chip-ok';
                   $chip_text  = $is_terlambat ? 'Terlambat' : 'Tepat waktu';
@@ -85,4 +89,4 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
   </nav>
   <script src="../assets/js/common.js"></script>
 </body>
-</html>
+</html> 

@@ -19,7 +19,6 @@ $id_peminjaman = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 try {
   if ($id_peminjaman === 0) {
-    // Cari otomatis peminjaman yang belum ada laporannya
     $stmt_cari = $pdo->prepare("
             SELECT p.id_peminjaman 
             FROM peminjaman p
@@ -34,12 +33,10 @@ try {
   }
 
   if (!$id_peminjaman) {
-    // Jika tidak ada yang perlu dilaporkan, kembalikan ke riwayat/peminjaman
     echo "<script>alert('Tidak ada peminjaman yang perlu dilaporkan.'); window.location.href='peminjaman.php';</script>";
     exit;
   }
 
-  // Ambil ID Petugas (untuk syarat insert)
   $stmt_ptg = $pdo->prepare("SELECT id_petugas FROM peminjaman WHERE id_peminjaman = :id");
   $stmt_ptg->execute([':id' => $id_peminjaman]);
   $id_petugas = $stmt_ptg->fetchColumn();
@@ -83,8 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       ':tgl' => $tgl_lapor
     ]);
 
-    // Jika sukses, arahkan ke halaman selesai
-    echo "<script>alert('Laporan kondisi berhasil dikirim! Terima kasih.'); window.location.href='selesai.php';</script>";
+    echo "<script>alert('Laporan kondisi berhasil dikirim! Terima kasih.'); window.location.href='peminjaman.php';</script>";
     exit;
   } catch (PDOException $e) {
     $error = "Gagal mengirim laporan: " . $e->getMessage();
@@ -107,137 +103,292 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../assets/css/mahasiswa.css" />
     
     <style>
-        /* Menghilangkan menu navbar agar user fokus mengisi laporan */
-        .topnav, .user-pill-btn {
-            display: none !important; 
+        /* BACKGROUND HALAMAN */
+        body {
+            background-color: #f8fafc;
         }
-        .warning-box {
-            background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-            padding: 12px 16px; border-radius: 12px; font-size: 13px;
-            margin-bottom: 20px; font-weight: 500; line-height: 1.5;
+
+        /* MERAPATKAN TOPBAR (Agar tidak terlalu tinggi) */
+        .topbar {
+            padding: 12px 24px !important; 
         }
-        .required-star { color: #ef4444; font-weight: bold; margin-left: 4px; }
+
+        /* KONTAINER UTAMA (Dikurangi padding atas/bawahnya) */
+        .report-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 24px 20px; /* Sebelumnya 40px 20px 60px */
+        }
+
+        /* HEADER (Dikurangi margin bottomnya) */
+        .report-header {
+            margin-bottom: 20px;
+        }
+
+        .report-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 6px 0;
+        }
+
+        .report-header p {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* KOTAK RATING (Dikurangi padding dan marginnya) */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            padding: 10px 20px; /* Sebelumnya 16px 24px */
+            border-radius: 10px;
+            margin-bottom: 10px; /* Sebelumnya 12px */
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .rating-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            flex: 1;
+        }
+
+        .rating-scale-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rating-text {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .scale {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* TOMBOL BULAT RATING (Sedikit dikecilkan) */
+        .scale button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .scale button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .scale button.on {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* AREA TEKS (Dikurangi tingginya agar tidak terlalu panjang) */
+        .textarea-wrapper {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .textarea-custom {
+            width: 100%;
+            height: 100px; /* Sebelumnya 140px */
+            min-height: 100px;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #334155;
+            resize: vertical;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .textarea-custom:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .textarea-custom::placeholder {
+            color: #94a3b8;
+        }
+
+        /* TOMBOL SUBMIT */
+        .btn-submit-laporan {
+            width: 100%;
+            padding: 12px; /* Sebelumnya 16px */
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-submit-laporan:hover {
+            background: #4338ca;
+        }
     </style>
   </head>
 
   <body class="user">
-    <!-- Topbar disederhanakan, tanpa menu navigasi -->
-    <header class="topbar" style="justify-content: center;">
-      <a class="brand" href="javascript:void(0);" style="pointer-events: none;">
-        <img src="../img/logo.png" alt="GOWES" />
+    <!-- TOPBAR STANDAR -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.php"><img src="../img/logo.png" alt="GOWES"></a>
+      
+      <nav class="topnav" aria-label="Menu utama">
+        <a class="navitem" href="dashboard.php">
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.6 10 3.5l7 6.1V16a1 1 0 0 1-1 1h-3.4v-4.6H7.4V17H4a1 1 0 0 1-1-1z" /></svg></span>Dashboard
+        </a>
+        <a class="navitem on" href="peminjaman.php">
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="4.8" cy="13" r="3" /><circle cx="15.2" cy="13" r="3" /><path d="M4.8 13 8 7.2h4.2l3 5.8M8 7.2 7 5H5M12.2 7.2 10.6 13" /></svg></span>Peminjaman
+        </a>
+        <a class="navitem" href="scan.php">
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13M6.5 10h7" /></svg></span>Scan QR
+        </a>
+        <a class="navitem" href="profil.php">
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="6.6" r="3.2" /><path d="M3.8 17c.9-3.1 3.2-4.6 6.2-4.6s5.3 1.5 6.2 4.6" /></svg></span>Profil
+        </a>
+      </nav>
+
+      <a href="profil.php" class="user-pill-btn logged-in" title="Buka Profil" style="text-decoration: none;">
+          <span><?= htmlspecialchars($nama_user) ?></span>
+          <div class="avatar-sm"><?= $inisial ?></div>
       </a>
     </header>
 
-    <main class="page no-tab">
-      <div class="col">
-        <h1 class="title" style="text-align: center;">
-          <span class="m">Laporan kondisi</span>
-          <span class="d">Laporan Kondisi Go-bike</span>
-        </h1>
+    <!-- KONTEN UTAMA -->
+    <main class="report-container">
         
-        <div class="warning-box">
-            ⚠️ <strong>Perhatian:</strong> Anda harus menyelesaikan dan mengisi <b>semua</b> bagian laporan ini sebelum dapat mengakses menu lain.
+        <div class="report-header">
+            <h1>Laporan Kondisi Go-bike</h1>
+            <p>Beri nilai tiap bagian: 1 = sangat rusak, 5 = sangat baik.</p>
         </div>
 
-        <p class="lead">
-          Beri nilai tiap bagian: 1 = sangat rusak, 5 = sangat baik.
-        </p>
-
         <?php if (isset($error)): ?>
-              <div style="background:#ffebee; color:#c62828; padding:10px; border-radius:8px; margin-bottom:15px;">
+              <div style="background:#ffebee; color:#c62828; padding:10px 14px; border-radius:8px; margin-bottom:16px; font-size:13px; font-weight: 600;">
                   <?= htmlspecialchars($error) ?>
               </div>
         <?php endif; ?>
 
-        <form method="POST" action="" id="formLaporan" style="display: flex; flex-direction: column; gap: 10px">
+        <form method="POST" action="" id="formLaporan">
           <input type="hidden" name="id_peminjaman" value="<?= $id_peminjaman ?>">
           
-          <!-- HIDDEN INPUT DIKOSONGKAN AGAR USER WAJIB KLIK -->
           <input type="hidden" name="nilai_ban" id="input-ban" value="">
           <input type="hidden" name="nilai_rem" id="input-rem" value="">
           <input type="hidden" name="nilai_rantai" id="input-rantai" value="">
           <input type="hidden" name="nilai_rangka_bodi" id="input-rangka" value="">
 
           <!-- BAN -->
-          <section class="rate" data-rating="ban">
-            <div class="rate-title">Ban <span class="required-star">*</span></div>
-            <div class="scale">
-              <button type="button" data-nilai="1" aria-label="Ban: nilai 1">1</button>
-              <button type="button" data-nilai="2" aria-label="Ban: nilai 2">2</button>
-              <button type="button" data-nilai="3" aria-label="Ban: nilai 3">3</button>
-              <button type="button" data-nilai="4" aria-label="Ban: nilai 4">4</button>
-              <button type="button" data-nilai="5" aria-label="Ban: nilai 5">5</button>
+          <div class="rating-row" data-rating="ban">
+            <div class="rating-label">Ban</div>
+            <div class="rating-scale-wrapper">
+                <span class="rating-text">Sangat rusak</span>
+                <div class="scale">
+                  <button type="button" data-nilai="1">1</button>
+                  <button type="button" data-nilai="2">2</button>
+                  <button type="button" data-nilai="3">3</button>
+                  <button type="button" data-nilai="4">4</button>
+                  <button type="button" data-nilai="5">5</button>
+                </div>
+                <span class="rating-text">Sangat baik</span>
             </div>
-            <span class="cap l">Sangat rusak</span>
-            <span class="cap r">Sangat baik</span>
-          </section>
+          </div>
 
           <!-- REM -->
-          <section class="rate" data-rating="rem">
-            <div class="rate-title">Rem <span class="required-star">*</span></div>
-            <div class="scale">
-              <button type="button" data-nilai="1" aria-label="Rem: nilai 1">1</button>
-              <button type="button" data-nilai="2" aria-label="Rem: nilai 2">2</button>
-              <button type="button" data-nilai="3" aria-label="Rem: nilai 3">3</button>
-              <button type="button" data-nilai="4" aria-label="Rem: nilai 4">4</button>
-              <button type="button" data-nilai="5" aria-label="Rem: nilai 5">5</button>
+          <div class="rating-row" data-rating="rem">
+            <div class="rating-label">Rem</div>
+            <div class="rating-scale-wrapper">
+                <span class="rating-text">Sangat rusak</span>
+                <div class="scale">
+                  <button type="button" data-nilai="1">1</button>
+                  <button type="button" data-nilai="2">2</button>
+                  <button type="button" data-nilai="3">3</button>
+                  <button type="button" data-nilai="4">4</button>
+                  <button type="button" data-nilai="5">5</button>
+                </div>
+                <span class="rating-text">Sangat baik</span>
             </div>
-            <span class="cap l">Sangat rusak</span>
-            <span class="cap r">Sangat baik</span>
-          </section>
+          </div>
 
           <!-- RANTAI -->
-          <section class="rate" data-rating="rantai">
-            <div class="rate-title">Rantai <span class="required-star">*</span></div>
-            <div class="scale">
-              <button type="button" data-nilai="1" aria-label="Rantai: nilai 1">1</button>
-              <button type="button" data-nilai="2" aria-label="Rantai: nilai 2">2</button>
-              <button type="button" data-nilai="3" aria-label="Rantai: nilai 3">3</button>
-              <button type="button" data-nilai="4" aria-label="Rantai: nilai 4">4</button>
-              <button type="button" data-nilai="5" aria-label="Rantai: nilai 5">5</button>
+          <div class="rating-row" data-rating="rantai">
+            <div class="rating-label">Rantai</div>
+            <div class="rating-scale-wrapper">
+                <span class="rating-text">Sangat rusak</span>
+                <div class="scale">
+                  <button type="button" data-nilai="1">1</button>
+                  <button type="button" data-nilai="2">2</button>
+                  <button type="button" data-nilai="3">3</button>
+                  <button type="button" data-nilai="4">4</button>
+                  <button type="button" data-nilai="5">5</button>
+                </div>
+                <span class="rating-text">Sangat baik</span>
             </div>
-            <span class="cap l">Sangat rusak</span>
-            <span class="cap r">Sangat baik</span>
-          </section>
+          </div>
 
           <!-- RANGKA DAN BODI -->
-          <section class="rate" data-rating="rangka">
-            <div class="rate-title">Rangka dan bodi <span class="required-star">*</span></div>
-            <div class="scale">
-              <button type="button" data-nilai="1" aria-label="Rangka dan bodi: nilai 1">1</button>
-              <button type="button" data-nilai="2" aria-label="Rangka dan bodi: nilai 2">2</button>
-              <button type="button" data-nilai="3" aria-label="Rangka dan bodi: nilai 3">3</button>
-              <button type="button" data-nilai="4" aria-label="Rangka dan bodi: nilai 4">4</button>
-              <button type="button" data-nilai="5" aria-label="Rangka dan bodi: nilai 5">5</button>
+          <div class="rating-row" data-rating="rangka">
+            <div class="rating-label">Rangka Dan Body</div>
+            <div class="rating-scale-wrapper">
+                <span class="rating-text">Sangat rusak</span>
+                <div class="scale">
+                  <button type="button" data-nilai="1">1</button>
+                  <button type="button" data-nilai="2">2</button>
+                  <button type="button" data-nilai="3">3</button>
+                  <button type="button" data-nilai="4">4</button>
+                  <button type="button" data-nilai="5">5</button>
+                </div>
+                <span class="rating-text">Sangat baik</span>
             </div>
-            <span class="cap l">Sangat rusak</span>
-            <span class="cap r">Sangat baik</span>
-          </section>
+          </div>
 
-          <!-- KETERANGAN WAJIB DIISI -->
-          <div style="position: relative;">
+          <!-- KETERANGAN -->
+          <div class="textarea-wrapper">
             <textarea
-              class="textarea"
+              class="textarea-custom"
               name="keterangan"
-              placeholder="Tuliskan keterangan kondisi atau kerusakan (Wajib diisi)"
+              placeholder="Keterangan kondisi atau kerusakan"
               required
             ></textarea>
-            <span class="required-star" style="position: absolute; top: 10px; right: 15px;">*</span>
           </div>
           
-          <button class="btn btn-primary" type="submit" style="margin-top: 6px">
+          <button class="btn-submit-laporan" type="submit">
             Kirim Laporan
           </button>
         </form>
-      </div>
     </main>
 
     <script src="../assets/js/common.js"></script>
     
     <script>
-        // 1. SCRIPT INTERAKSI TOMBOL RATING
+        // SCRIPT INTERAKSI TOMBOL RATING
         document.addEventListener("DOMContentLoaded", function() {
-            const rateSections = document.querySelectorAll('.rate');
+            const rateSections = document.querySelectorAll('.rating-row');
             
             rateSections.forEach(section => {
                 const buttons = section.querySelectorAll('.scale button');
@@ -257,19 +408,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
         });
 
-        // 2. SCRIPT VALIDASI & MENCEGAH KELUAR HALAMAN
-        let isSubmitting = false;
-
+        // SCRIPT VALIDASI FORM
         document.getElementById('formLaporan').addEventListener('submit', function(e) {
             let isValid = true;
             let missingFields = [];
             
-            // Cek apakah semua rating sudah dipilih
             const ratings = [
                 { id: 'input-ban', label: 'Ban' },
                 { id: 'input-rem', label: 'Rem' },
                 { id: 'input-rantai', label: 'Rantai' },
-                { id: 'input-rangka', label: 'Rangka dan bodi' }
+                { id: 'input-rangka', label: 'Rangka dan body' }
             ];
 
             ratings.forEach(item => {
@@ -280,30 +428,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             });
 
-            // Cek apakah textarea sudah diisi
             const textarea = document.querySelector('textarea[name="keterangan"]');
             if (textarea.value.trim() === '') {
                 isValid = false;
                 missingFields.push('Keterangan');
             }
 
-            // Jika ada yang kosong, cegah form terkirim
             if (!isValid) {
-                e.preventDefault(); // Tahan pengiriman form
+                e.preventDefault(); 
                 alert('Harap lengkapi bagian berikut sebelum mengirim:\n\n- ' + missingFields.join('\n- '));
                 return false;
-            }
-
-            // Jika lolos validasi, izinkan form terkirim
-            isSubmitting = true;
-        });
-
-        // Peringatan jika mencoba keluar/refresh/back
-        window.addEventListener('beforeunload', function (e) {
-            if (!isSubmitting) {
-                var confirmationMessage = 'Anda harus menyelesaikan dan mengirim laporan ini terlebih dahulu!';
-                e.returnValue = confirmationMessage; 
-                return confirmationMessage;
             }
         });
     </script>

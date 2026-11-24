@@ -15,30 +15,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'superadmin') {
 require_once '../config/koneksi.php';
 
 // ==========================================
-// 3. LOGIKA KONFIRMASI PENGEMBALIAN
-// ==========================================
-if (isset($_GET['kembali'])) {
-    $id_peminjaman = $_GET['kembali'];
-    try {
-        // Update data peminjaman
-        $stmt = $pdo->prepare("UPDATE peminjaman SET waktu_kembali = CURRENT_TIMESTAMP WHERE id_peminjaman = :id");
-        $stmt->execute(['id' => $id_peminjaman]);
-
-        // Dapatkan id_sepeda untuk mengubah statusnya kembali menjadi 'Tersedia'
-        $stmt_sep = $pdo->prepare("SELECT id_sepeda FROM peminjaman WHERE id_peminjaman = :id");
-        $stmt_sep->execute(['id' => $id_peminjaman]);
-        $id_sepeda = $stmt_sep->fetchColumn();
-
-        $pdo->prepare("UPDATE sepeda SET status_ketersediaan = 'Tersedia' WHERE id_sepeda = :id_sep")->execute(['id_sep' => $id_sepeda]);
-        
-        echo "<script>alert('Sepeda berhasil dikembalikan!'); window.location='peminjaman.php';</script>";
-    } catch (PDOException $e) {
-        echo "<script>alert('Gagal memproses: " . $e->getMessage() . "');</script>";
-    }
-}
-
-// ==========================================
-// 4. FITUR PENCARIAN
+// 3. FITUR PENCARIAN
 // ==========================================
 $search = isset($_GET['cari']) ? trim($_GET['cari']) : '';
 $where_clause = "";
@@ -51,7 +28,7 @@ if (!empty($search)) {
 }
 
 // ==========================================
-// 5. AMBIL DATA PEMINJAMAN AKTIF
+// 4. AMBIL DATA PEMINJAMAN AKTIF
 // ==========================================
 $sql = "SELECT p.*, pm.no_identitas, s.kode_qr 
         FROM peminjaman p
@@ -70,6 +47,7 @@ $peminjaman = $stmt->fetchAll();
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="15">
   <title>Peminjaman · GOWES</title>
   <link rel="icon" href="../img/logo.png">
   
@@ -123,7 +101,7 @@ $peminjaman = $stmt->fetchAll();
       <header class="topbar-a">
         <div>
           <h1>Peminjaman</h1>
-          <p>Verifikasi bukti digital dan konfirmasi pengembalian</p>
+          <p>Pantau peminjaman aktif secara realtime</p>
         </div>
         <span class="pill">SuperAdmin</span>
       </header>
@@ -131,7 +109,7 @@ $peminjaman = $stmt->fetchAll();
       <!-- FORM PENCARIAN -->
       <section class="panel" style="padding: 16px 24px;">
         <div class="search-row">
-          <h2>Verifikasi Bukti</h2>
+          <h2>Cari Peminjaman</h2>
           <form method="GET" action="">
             <input class="inp" type="search" name="cari" placeholder="Cari Nomor Identitas atau ID Go-bike" value="<?= htmlspecialchars($search) ?>">
             <button type="submit" class="btn-cari">Cari</button>
@@ -152,7 +130,6 @@ $peminjaman = $stmt->fetchAll();
                 <th>Batas</th>
                 <th>Sisa waktu</th>
                 <th>Status</th>
-                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -178,11 +155,6 @@ $peminjaman = $stmt->fetchAll();
                     <td><?= $jam_batas ?></td>
                     <td><span class="countdown" data-target="<?= $batas_iso ?>">Menghitung...</span></td>
                     <td><span class="chip <?= $chip_class ?>"><?= htmlspecialchars($status) ?></span></td>
-                    <td>
-                      <div class="actions">
-                        <a class="btn-sm solid" href="?kembali=<?= $row['id_peminjaman'] ?>" onclick="return confirm('Konfirmasi sepeda telah dikembalikan?')">Konfirmasi Kembali</a>
-                      </div>
-                    </td>
                   </tr>
                 <?php endforeach; ?>
               <?php else: ?>

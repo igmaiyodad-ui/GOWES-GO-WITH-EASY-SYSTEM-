@@ -7,10 +7,12 @@ $id_peminjam = $_SESSION['id_peminjam'];
 $nama_user   = $_SESSION['nama'];
 $inisial     = strtoupper(substr($nama_user, 0, 1));
 
+// Hitung total terlambat
 $stmtDelay = $pdo->prepare("SELECT COUNT(*) as total FROM peminjaman WHERE id_peminjam = :id AND status_keterlambatan = 'Terlambat'");
 $stmtDelay->execute(['id' => $id_peminjam]);
 $jml_terlambat = $stmtDelay->fetch()['total'];
 
+// Ambil sanksi terakhir
 $stmtSanksi = $pdo->prepare("SELECT * FROM sanksi WHERE id_peminjam = :id ORDER BY tgl_selesai DESC LIMIT 1");
 $stmtSanksi->execute(['id' => $id_peminjam]);
 $sanksi_terakhir = $stmtSanksi->fetch();
@@ -22,13 +24,15 @@ if ($sanksi_terakhir) {
     $tgl_mulai_ts   = strtotime($sanksi_terakhir['tgl_mulai']);
     $tgl_selesai_ts = strtotime($sanksi_terakhir['tgl_selesai']);
     $hari_ini_ts    = strtotime(date('Y-m-d'));
+    
     $fmt_mulai = date('d', $tgl_mulai_ts) . ' ' . $bulan_indo[(int)date('m', $tgl_mulai_ts)] . ' ' . date('Y', $tgl_mulai_ts);
     $fmt_selesai = date('d', $tgl_selesai_ts) . ' ' . $bulan_indo[(int)date('m', $tgl_selesai_ts)] . ' ' . date('Y', $tgl_selesai_ts);
     
     if ($tgl_selesai_ts >= $hari_ini_ts) {
-        $is_suspen = true; $periode_suspen = "$fmt_mulai - $fmt_selesai";
+        $is_suspen = true; 
+        $periode_suspen = "$fmt_mulai s/d $fmt_selesai";
     } else {
-        $teks_suspen_terakhir = "Suspen terakhir: $fmt_mulai - $fmt_selesai (selesai).";
+        $teks_suspen_terakhir = "Suspen terakhir: $fmt_mulai s/d $fmt_selesai (Selesai).";
     }
 }
 ?>
@@ -42,7 +46,7 @@ if ($sanksi_terakhir) {
   <link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css"><link rel="stylesheet" href="../assets/css/loader.css">
 </head>
-<body class="user ">
+<body class="user">
   <header class="topbar">
     <a class="brand" href="dashboard.php"><img src="../img/logo.png" alt="GOWES"></a>
     <nav class="topnav">
@@ -54,7 +58,7 @@ if ($sanksi_terakhir) {
     <a href="profil.php" class="user-pill-btn logged-in" title="Buka Profil" style="text-decoration: none;"><span><?= htmlspecialchars($nama_user) ?></span><div class="avatar-sm"><?= $inisial ?></div></a>
   </header>
 
-  <main class="page ">
+  <main class="page">
     <div class="col sanksi-container">
       <a class="back d-only" href="profil.php" style="margin-bottom: 10px;">‹ Kembali ke Profil</a>
       <h1 class="title" style="margin-bottom: 20px;"><span class="m">Status sanksi</span><span class="d">Status Sanksi</span></h1>

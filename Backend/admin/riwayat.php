@@ -20,6 +20,7 @@ $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter_date = isset($_GET['date']) ? trim($_GET['date']) : '';
 
 try {
+  // Tambahkan pm.batas_kembali agar bisa menghitung keterlambatan secara akurat
   $sql = "SELECT 
                 pm.id_peminjaman,
                 p.no_identitas,
@@ -27,6 +28,7 @@ try {
                 sp.kode_qr,
                 pm.waktu_mulai,
                 pm.waktu_kembali,
+                pm.batas_kembali, 
                 pm.status_keterlambatan
             FROM peminjaman pm
             JOIN peminjam p ON pm.id_peminjam = p.id_peminjam
@@ -88,19 +90,155 @@ function formatTanggalWaktuIndo($dateString)
   <title>Riwayat Peminjaman · GOWES</title>
   <link rel="icon" href="../img/logo.png">
 
-  <!-- PATH CSS -->
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+
+  <style>
+    /* --- CUSTOM CSS AGAR TABEL LEBIH RAPI DAN LEGA --- */
+
+    /* Styling untuk Badge Status */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .chip-ok {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .chip-bad {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Styling Tabel Modern */
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      margin-top: 16px;
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .tbl th {
+      background: #f8fafc;
+      padding: 16px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .tbl td {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #334155;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .tbl tbody tr {
+      transition: background-color 0.2s;
+    }
+
+    .tbl tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .tbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Styling untuk Input Date & Search agar sejajar */
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-input-wrapper {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      height: 38px;
+      padding: 0 12px;
+      transition: all 0.2s;
+    }
+
+    .date-input-wrapper:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .date-input-wrapper input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #334155;
+      background: transparent;
+    }
+
+    /* Memperbaiki Input Search Bawaan */
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .inp-cari {
+      height: 38px !important;
+      padding: 0 16px !important;
+      border: 1.5px solid #e2e8f0 !important;
+      border-radius: 8px !important;
+      background: #f8fafc !important;
+      font-size: 13px !important;
+      outline: none;
+      transition: 0.2s;
+      width: 250px;
+    }
+
+    .inp-cari:focus {
+      border-color: var(--primary) !important;
+      background: #fff !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-cari {
+      height: 38px !important;
+      padding: 0 20px !important;
+      margin-left: 8px;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+    }
+  </style>
 </head>
 
 <body class="admin" data-peran="admin">
 
   <div class="admin-shell">
-    <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka atau tutup menu">
       <div class="sidebar-header">
@@ -123,28 +261,27 @@ function formatTanggalWaktuIndo($dateString)
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
     </aside>
 
-    <!-- ===== KONTEN UTAMA ===== -->
     <main class="main">
-      <header class="topbar-a">
+      <header class="topbar-a" style="margin-bottom: 24px;">
         <div>
-          <h1>Riwayat Peminjaman</h1>
-          <p>Catatan transaksi mahasiswa yang telah selesai</p>
+          <h1 style="font-size: 28px; color: #1e293b;">Riwayat Peminjaman</h1>
+          <p style="color: #64748b; margin-top: 4px;">Catatan transaksi mahasiswa yang telah selesai</p>
         </div>
         <span class="pill">Admin - RT POLINEMA</span>
       </header>
 
-      <section class="panel">
+      <section class="panel" style="padding: 24px;">
 
         <!-- HEADER PANEL & PENCARIAN -->
-        <div class="panel-head-tools">
-          <h2>Data Riwayat</h2>
+        <div class="panel-head-tools"
+          style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: #1e293b; margin: 0;">Data Riwayat</h2>
 
           <form method="GET" action="" class="toolbar-group">
             <!-- Input Tanggal -->
-            <div
-              style="position: relative; display: flex; align-items: center; background: #fff; border: 1.5px solid var(--primary); border-radius: 8px; height: 36px; padding: 0 10px;">
-              <input type="date" name="date" value="<?= htmlspecialchars($filter_date) ?>" onchange="this.form.submit()"
-                style="border: none; outline: none; font-family: inherit; font-size: 12px; color: var(--ink); background: transparent;">
+            <div class="date-input-wrapper">
+              <input type="date" name="date" value="<?= htmlspecialchars($filter_date) ?>"
+                onchange="this.form.submit()">
             </div>
 
             <!-- Input Pencarian -->
@@ -154,7 +291,6 @@ function formatTanggalWaktuIndo($dateString)
               <button type="submit" class="btn-cari">Cari</button>
             </div>
           </form>
-
         </div>
 
         <div class="table-wrap">
@@ -166,32 +302,52 @@ function formatTanggalWaktuIndo($dateString)
                 <th>Unit</th>
                 <th>Waktu Mulai</th>
                 <th>Waktu Kembali</th>
-                <th>Status</th>
+                <th style="text-align: center;">Status</th>
               </tr>
             </thead>
             <tbody>
               <?php if (count($riwayat) > 0): ?>
                 <?php foreach ($riwayat as $row): ?>
                   <?php
-                  $status = $row['status_keterlambatan'];
-                  $chip_class = ($status === 'Terlambat') ? 'chip-bad' : 'chip-ok';
-                  $status_teks = $status ? $status : 'Tepat Waktu';
+                  // LOGIKA: Cek keterlambatan secara mandiri di PHP
+                  // Jika waktu_kembali melebihi batas_kembali, maka "Terlambat"
+                  $waktu_kembali = strtotime($row['waktu_kembali']);
+                  $batas_kembali = strtotime($row['batas_kembali']);
+
+                  $is_late = ($waktu_kembali > $batas_kembali);
+
+                  $chip_class = $is_late ? 'chip-bad' : 'chip-ok';
+                  $status_teks = $is_late ? 'Terlambat' : 'Tepat Waktu';
                   ?>
                   <tr>
                     <td><strong><?= htmlspecialchars($row['no_identitas']) ?></strong></td>
                     <td><?= htmlspecialchars($row['nama']) ?></td>
-                    <td><?= htmlspecialchars($row['kode_qr']) ?></td>
-                    <td><?= formatTanggalWaktuIndo($row['waktu_mulai']) ?></td>
-                    <td><?= formatTanggalWaktuIndo($row['waktu_kembali']) ?></td>
                     <td>
+                      <span
+                        style="background: #e0e7ff; color: #4338ca; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">
+                        <?= htmlspecialchars($row['kode_qr']) ?>
+                      </span>
+                    </td>
+                    <td style="color: #64748b; font-size: 13px;"><?= formatTanggalWaktuIndo($row['waktu_mulai']) ?></td>
+                    <td style="color: #64748b; font-size: 13px;"><?= formatTanggalWaktuIndo($row['waktu_kembali']) ?></td>
+                    <td style="text-align: center;">
                       <span class="chip <?= $chip_class ?>"><?= htmlspecialchars($status_teks) ?></span>
                     </td>
                   </tr>
                 <?php endforeach; ?>
               <?php else: ?>
                 <tr>
-                  <td colspan="6" style="text-align: center; padding: 20px; color: var(--muted);">
-                    Tidak ada data riwayat peminjaman ditemukan.
+                  <td colspan="6" style="text-align: center; padding: 40px; color: #94a3b8;">
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin-bottom: 12px; opacity: 0.5;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                      </svg>
+                      <span style="font-size: 15px;">Tidak ada data riwayat peminjaman ditemukan.</span>
+                    </div>
                   </td>
                 </tr>
               <?php endif; ?>
