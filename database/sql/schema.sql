@@ -53,9 +53,9 @@ CREATE TABLE peminjam (
 	id_peminjam SERIAL PRIMARY KEY,
 	no_identitas VARCHAR(20) NOT NULL UNIQUE,
 	nama VARCHAR(50) NOT NULL,
-	password VARCHAR(255) NOT NULL
-	no_telp 
-	alamat
+	password VARCHAR(255) NOT NULL,
+	no_telp VARCHAR(15) NOT NULL UNIQUE,
+	jurusan VARCHAR(50) NOT NULL
 );
 
 -- 7. Tabel Peminjaman 
