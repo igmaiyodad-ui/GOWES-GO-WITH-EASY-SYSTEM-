@@ -189,3 +189,6 @@ table.tbl { width: 100%; border-collapse: collapse; margin-top: 6px; }
   .search-container { width: 100%; max-width: 100%; }
   .btn-search { width: 100%; margin-left: 0; margin-top: 10px; }
 }
+
+/* Angka statistik: satu warna seragam di semua dashboard */
+.stat .v { color: var(--primary) !important; }
