@@ -199,7 +199,6 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
     <link rel="stylesheet" href="../assets/css/panel.css">
     <link rel="stylesheet" href="../assets/css/loader.css">
     <link rel="stylesheet" href="../assets/css/cetak_qr.css">
-    <link rel="stylesheet" href="../assets/css/footer.css">
 
     <style>
         /* ========================================= */
@@ -557,7 +556,6 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/logout-modal.js"></script>
     <script src="../assets/js/cetak_qr.js"></script>
-    <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

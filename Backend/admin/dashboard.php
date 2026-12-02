@@ -64,7 +64,6 @@ $shelters = $pdo->query(
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="admin" data-peran="admin">
@@ -217,7 +216,6 @@ $shelters = $pdo->query(
     function openLogoutModal() { document.getElementById('logoutModal').classList.add('active'); }
     function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('active'); }
   </script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

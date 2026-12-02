@@ -26,9 +26,19 @@
   .site-footer .ft-top { padding: 16px 20px 0; }
   .site-footer .ft-bar { margin: 0 20px; padding: 10px 0 84px; } /* ruang untuk tab bar bawah */
 }
-/* di halaman panel, footer ikut lebar konten */
-.main > .site-footer { margin-top: 24px; border-radius: 16px; }
+/* Footer panel: menempel di dasar halaman, lebar penuh area konten */
+.main { display: flex; flex-direction: column; }
+.main > .site-footer {
+  margin: auto -36px -48px;   /* auto = didorong ke bawah; negatif = menembus padding .main */
+  border-radius: 0;
+  flex: none;
+}
+.main > :has(+ .site-footer) { margin-bottom: 24px; } /* jarak minimum dari konten */
 .main > .site-footer .ft-bar { padding-bottom: 12px; }
+
+@media (max-width: 767px) {
+  .main > .site-footer { margin: auto -20px -40px; } /* padding mobile .main = 20px / 40px */
+}
 
 /* kurangi ruang kosong di atas footer (halaman mahasiswa/tamu) */
 .page:has(+ .site-footer) { padding-bottom: 28px; }

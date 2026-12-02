@@ -93,7 +93,6 @@ function formatTanggalWaktuIndo($dateString)
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     .date-btn-wrap {
@@ -296,7 +295,6 @@ function formatTanggalWaktuIndo($dateString)
   </div>
 
   <script src="../assets/js/logout-modal.js"></script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

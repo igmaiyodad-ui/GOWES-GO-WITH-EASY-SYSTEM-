@@ -48,7 +48,6 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
   <style>
     /* Tombol Ikon Kalender Saja */
     .calendar-btn-wrap {
@@ -189,7 +188,6 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
   <script src="../assets/js/loader.js"></script>
-  <script src="../assets/js/footer.js"></script>
   <script>
     function bukaKalender(el) {
       const input = el.querySelector('input[type="date"]');
