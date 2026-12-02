@@ -101,6 +101,7 @@ try {
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
   
   <style>
       /* Merapikan desain overlay modal agar tidak menggunakan inline-style yang berantakan */
@@ -191,6 +192,7 @@ try {
 
   <!-- PATH JS DIPERBAIKI KE FOLDER ASSETS -->
   <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/footer.js"></script>
   
   <!-- SCRIPT COUNTDOWN INLINE UNTUK MEMASTIKAN BERJALAN -->
   <script>

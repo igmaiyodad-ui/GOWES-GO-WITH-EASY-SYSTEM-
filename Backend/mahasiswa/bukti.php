@@ -75,6 +75,7 @@ try {
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/components.css" />
     <link rel="stylesheet" href="../assets/css/mahasiswa.css" />
+    <link rel="stylesheet" href="../assets/css/footer.css">
   </head>
   <body class="user">
     <header class="topbar">
@@ -164,5 +165,6 @@ try {
     </main>
 
     <script src="../js/common.js"></script>
+    <script src="../assets/js/footer.js"></script>
   </body>
 </html>

@@ -117,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/mahasiswa.css" />
+  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     body {
@@ -513,6 +514,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </main>
 
   <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/footer.js"></script>
 
   <script>
     // SCRIPT INTERAKSI TOMBOL RATING
