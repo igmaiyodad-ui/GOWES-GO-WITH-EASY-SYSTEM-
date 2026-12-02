@@ -53,7 +53,7 @@ CREATE TABLE sepeda (
 -- 6. Tabel Peminjam
 CREATE TABLE peminjam (
 	id_peminjam SERIAL PRIMARY KEY,
-	id_superadmin INT NULL,
+	id_superadmin INT NOT NULL,
 	no_identitas VARCHAR(20) NOT NULL UNIQUE,
 	nama VARCHAR(50) NOT NULL,
 	password VARCHAR(255) NOT NULL,
@@ -109,7 +109,7 @@ CREATE TABLE sanksi (
 	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam)
 );
 
---trigger untuk pilih durasi (jalanin di database)
+--trigger untuk pilih durasi
 CREATE OR REPLACE FUNCTION hitung_batas_kembali()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -147,3 +147,27 @@ BEFORE UPDATE ON peminjaman
 FOR EACH ROW
 EXECUTE FUNCTION update_status_keterlambatan();
 
+-- function untuk membuat password hash
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE OR REPLACE FUNCTION hash_password()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.password NOT LIKE '$2%' THEN
+        NEW.password := crypt(NEW.password, gen_salt('bf'));
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_hash_superadmin BEFORE INSERT OR UPDATE OF password ON superadmin
+FOR EACH ROW EXECUTE FUNCTION hash_password();
+
+CREATE TRIGGER trg_hash_admin BEFORE INSERT OR UPDATE OF password ON admin
+FOR EACH ROW EXECUTE FUNCTION hash_password();
+
+CREATE TRIGGER trg_hash_petugas BEFORE INSERT OR UPDATE OF password ON petugas
+FOR EACH ROW EXECUTE FUNCTION hash_password();
+
+CREATE TRIGGER trg_hash_peminjam BEFORE INSERT OR UPDATE OF password ON peminjam
+FOR EACH ROW EXECUTE FUNCTION hash_password();

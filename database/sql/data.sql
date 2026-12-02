@@ -47,6 +47,7 @@ insert into peminjam (no_identitas, nama, password, no_telp, jurusan) values
 ('254107060034', 'Tantri Novia Khasanah', '254107060034', '085280421125', 'Teknologi Informasi');
 
 UPDATE peminjam set id_superadmin = 1;
+
 -- sepeda
 INSERT INTO sepeda (id_shelter, id_admin, status_ketersediaan) VALUES
 (1, 1, 'Tersedia'),
