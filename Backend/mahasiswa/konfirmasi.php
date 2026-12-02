@@ -123,7 +123,6 @@ try {
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/mahasiswa.css" />
-  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     .btn-disabled {
@@ -255,7 +254,6 @@ try {
   </main>
 
   <script src="../assets/js/common.js"></script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

@@ -1,4 +1,4 @@
-/* FOOTER GOWES — dipakai semua halaman (disisipkan oleh assets/js/footer.js).
+/* FOOTER GOWES — khusus halaman mahasiswa (disisipkan oleh assets/js/footer.js).
    Warna ikut tokens.css (--primary-dark). Jarak/ukuran bisa diubah di sini. */
 .site-footer { margin-top: 24px; background: var(--primary-dark); color: #fff; font-size: 13px; border-radius: 18px 18px 0 0; overflow: hidden; }
 .site-footer .ft-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px 0; }
@@ -21,23 +21,13 @@
 .site-footer .ft-cp strong { font-size: 13px; }
 .site-footer .ft-bar { margin: 0 24px; padding: 10px 0 12px; border-top: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 11px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; }
 .site-footer .ft-bar span:last-child { color: var(--on-primary-soft); }
+
 @media (max-width: 767px) {
   .site-footer .ft-grid { grid-template-columns: 1fr; gap: 14px; padding: 12px 20px 14px; }
   .site-footer .ft-top { padding: 16px 20px 0; }
   .site-footer .ft-bar { margin: 0 20px; padding: 10px 0 84px; } /* ruang untuk tab bar bawah */
-}
-/* Footer panel: menempel di dasar halaman, lebar penuh area konten */
-.main { display: flex; flex-direction: column; }
-.main > .site-footer {
-  margin: auto -36px -48px;   /* auto = didorong ke bawah; negatif = menembus padding .main */
-  border-radius: 0;
-  flex: none;
-}
-.main > :has(+ .site-footer) { margin-bottom: 24px; } /* jarak minimum dari konten */
-.main > .site-footer .ft-bar { padding-bottom: 12px; }
-
-@media (max-width: 767px) {
-  .main > .site-footer { margin: auto -20px -40px; } /* padding mobile .main = 20px / 40px */
+  /* halaman tanpa tab bar tidak butuh ruang ekstra */
+  body:not(:has(.tabbar)) .site-footer .ft-bar { padding-bottom: 12px; }
 }
 
 /* kurangi ruang kosong di atas footer (halaman mahasiswa/tamu) */
