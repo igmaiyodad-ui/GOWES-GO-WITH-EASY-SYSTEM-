@@ -14,6 +14,7 @@ CREATE TABLE admin (
 	id_superadmin INT NOT NULL,
 	username VARCHAR(50) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
+
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin)
 );
 
@@ -22,8 +23,7 @@ CREATE TABLE shelter (
 	id_shelter SERIAL PRIMARY KEY,
 	id_superadmin INT NOT NULL,
 	nama_shelter VARCHAR(50) NOT NULL,
-	lokasi VARCHAR(100) NOT NULL,
-	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin)
+	lokasi VARCHAR(100) NOT NULL
 );
 
 -- 4. Tabel Petugas
@@ -33,6 +33,7 @@ CREATE TABLE petugas (
 	id_shelter INT NOT NULL,
 	username VARCHAR(30) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
+
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter)
 );
@@ -44,6 +45,7 @@ CREATE TABLE sepeda (
 	id_admin INT NOT NULL,
 	kode_qr VARCHAR(100) NOT NULL UNIQUE,
 	status_ketersediaan VARCHAR(20) NOT NULL DEFAULT 'Tersedia',
+
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter),
 	FOREIGN KEY (id_admin) REFERENCES admin(id_admin)
 );
@@ -51,11 +53,14 @@ CREATE TABLE sepeda (
 -- 6. Tabel Peminjam
 CREATE TABLE peminjam (
 	id_peminjam SERIAL PRIMARY KEY,
+	id_superadmin INT NULL,
 	no_identitas VARCHAR(20) NOT NULL UNIQUE,
 	nama VARCHAR(50) NOT NULL,
 	password VARCHAR(255) NOT NULL,
 	no_telp VARCHAR(15) NOT NULL UNIQUE,
-	jurusan VARCHAR(50) NOT NULL
+	jurusan VARCHAR(50) NOT NULL,
+
+	FOREIGN KEY(id_superadmin) REFERENCES superadmin(id_superadmin)
 );
 
 -- 7. Tabel Peminjaman 
@@ -71,6 +76,7 @@ CREATE TABLE peminjaman (
 	batas_kembali TIMESTAMP NOT NULL,
 	status_keterlambatan VARCHAR(20) NOT NULL DEFAULT 'Tepat Waktu',
 	status_peminjaman VARCHAR(20) NOT NULL DEFAULT 'Menunggu',
+
 	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam),
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter),
 	FOREIGN KEY (id_sepeda) REFERENCES sepeda(id_sepeda),
@@ -87,6 +93,7 @@ CREATE TABLE laporan_kondisi (
 	nilai_rangka_bodi INT NOT NULL,
 	keterangan VARCHAR(255),
 	tgl_lapor DATE NOT NULL,
+
 	FOREIGN KEY (id_peminjaman) REFERENCES peminjaman(id_peminjaman)
 );
 
@@ -98,8 +105,8 @@ CREATE TABLE sanksi (
 	jenis_tanggungan VARCHAR(50) NOT NULL,
 	tgl_mulai DATE NOT NULL,
 	tgl_selesai DATE NOT NULL,
-	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam),
-	FOREIGN KEY (id_admin) REFERENCES admin(id_admin)
+
+	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam)
 );
 
 --trigger untuk pilih durasi (jalanin di database)
@@ -120,7 +127,7 @@ INSERT INTO peminjaman (id_sepeda, id_peminjam, waktu_mulai, durasi_pinjam)
 VALUES ($1, $2, $3, $4)
 RETURNING id_peminjaman, batas_kembali;
 
--- trigger status keterlambatan (run abis tabel peminjaman)
+-- trigger status keterlambatan
 CREATE OR REPLACE FUNCTION update_status_keterlambatan()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -140,67 +147,3 @@ BEFORE UPDATE ON peminjaman
 FOR EACH ROW
 EXECUTE FUNCTION update_status_keterlambatan();
 
--- DML 
--- (DATA DUMMY)
--- superadmin
-insert into superadmin(username, password) values 
-('superadmin', 'gowesjaya');
-
--- admin
-insert into admin(id_superadmin, username, password) values 
-(1, 'admin', 'admingowes1');
-
--- shelter
-insert into shelter(id_superadmin, nama_shelter, lokasi) values
-(1, 'Shelter 1', 'Pos Satpam Gedung Direktorat AA'),
-(1, 'Shelter 2', 'Pos Satpam Gedung Teknik Sipil');
--- petugas 
-insert into petugas(id_superadmin, id_shelter, username, password) values
-(1, 1, 'petugas_shelter1', 'shelter1'),
-(1, 2, 'petugas_shelter2', 'shelter2');
--- peminjam
-insert into peminjam (no_identitas, nama, password, no_telp, jurusan) values
-('254107060087', 'Callista Dinar Kushermyla', '254107060087', '081357581800'),
-('254107060150', 'Farrel Raissa Ermanto', '254107060150', '082334206401'),
-('254107060077', 'Luthfiyanna Nuha Syahada', '254107060077', '089681882272'),
-('254107060099', 'Muhammad Fakhri Al Fawwaz', '254107060099'),
-('254107060003', 'Reffi Dwino Igmaiyoda', '254107060003');
-
-insert into peminjam (no_identitas, nama, password) values 
-('254107060166', 'Ahwa Maulana Putra', '254107060166'),
-('254107060089', 'Aisya Noor Fardani', '254107060089'),
-('244107060115', 'Akhmad Hasan Kurniawan', '254107060115'),
-('254107060032', 'Ananda Friska', '254107060032'),
-('254107060062', 'Budi Septian Caraka', '254107060062'),
-('254107060019', 'Ezzy Juliansyah Dwihersan', '254107060019'),
-('254107060001', 'Farrelyan Hilmy Araya', '254107060001'),
-('254107060174', 'Gilang Pamungkas Jati', '254107060174'),
-('254107060081', 'Jesyca Alice Sutanto', '254107060081'),
-('254107060104', 'Kareza Maulaa Iskhak', '254107060104'),
-('254107060024', 'Marcello Artasda', '254107060024'),
-('254107060009', 'Muhammad Zasky Aryo Mahadani', '254107060009'),
-('254107060010', 'Nabila Pebri Mahrani', '254107060010'),
-('254107060153', 'Naila Putri Alifia', '254107060153'),
-('254107060048', 'Nashyra Afaf Fayyaza', '254107060048'),
-('254107060132', 'Nedy Nugroho Mulyadi', '254107060132'),
-('254107060145', 'Pinkan Nanda Arifin', '254107060145'),
-('254107060123', 'Praditya Rasya Pramana', '254107060123'),
-('254107060091', 'Rahmansyah Aziz Pratama', '254107060091'),
-('254107060034', 'Tantri Novia Khasanah', '254107060034');
-
--- sepeda
-INSERT INTO sepeda (id_shelter, id_admin, status_ketersediaan) VALUES
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Perawatan'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia');
