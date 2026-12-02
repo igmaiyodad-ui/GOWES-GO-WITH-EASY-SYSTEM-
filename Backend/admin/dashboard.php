@@ -64,6 +64,7 @@ $shelters = $pdo->query(
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="admin" data-peran="admin">

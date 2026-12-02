@@ -199,6 +199,7 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
     <link rel="stylesheet" href="../assets/css/panel.css">
     <link rel="stylesheet" href="../assets/css/loader.css">
     <link rel="stylesheet" href="../assets/css/cetak_qr.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
 
     <style>
         /* ========================================= */

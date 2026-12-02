@@ -95,6 +95,7 @@ function formatTanggalWaktuIndo($dateString)
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     /* Styling untuk Badge Status */

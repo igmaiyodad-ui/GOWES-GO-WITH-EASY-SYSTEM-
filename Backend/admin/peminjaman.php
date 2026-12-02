@@ -42,6 +42,7 @@ $pdo->prepare("UPDATE peminjaman SET status_peminjaman = 'Selesai', waktu_kembal
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     /* --- STYLING BADGE / CHIP --- */
