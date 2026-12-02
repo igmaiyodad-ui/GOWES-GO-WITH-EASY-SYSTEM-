@@ -93,6 +93,7 @@ try {
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="admin" data-peran="superadmin">
@@ -261,6 +262,7 @@ try {
       }
   </script>
   <script src="../assets/js/tabel.js"></script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

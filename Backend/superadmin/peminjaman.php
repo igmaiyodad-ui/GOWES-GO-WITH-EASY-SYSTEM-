@@ -55,6 +55,7 @@ $peminjaman = $stmt->fetchAll();
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
   
   <style>
     .search-row { display: flex; align-items: center; gap: 12px; }
@@ -195,5 +196,6 @@ $peminjaman = $stmt->fetchAll();
 
   <script src="../assets/js/countdown.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 </html>
