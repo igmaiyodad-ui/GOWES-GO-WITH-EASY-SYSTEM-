@@ -17,8 +17,7 @@ require_once '../config/koneksi.php';
 // ==========================================
 // 3. LOGIKA FILTER & PENCARIAN
 // ==========================================
-$search = isset($_GET['search']) ? trim($_GET['search']) : '';
-$filter_date = isset($_GET['date']) ? trim($_GET['date']) : '';
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';$filter_date = isset($_GET['date']) ? trim($_GET['date']) : '';
 
 try {
     $sql = "SELECT s.*, pm.nama, pm.no_identitas,
@@ -26,22 +25,16 @@ try {
             FROM sanksi s
             JOIN peminjam pm ON s.id_peminjam = pm.id_peminjam";
             
-    $where_clauses = [];
-    $params = [];
+    $where_clauses = [];$params = [];
 
-    // Filter berdasarkan pencarian (NIM atau Nama)
-    if (!empty($search)) {
-        $where_clauses[] = "(pm.no_identitas ILIKE :search OR pm.nama ILIKE :search)";
-        $params[':search'] = "%$search%";
+    if (!empty($search)) {$where_clauses[] = "(pm.no_identitas ILIKE :search OR pm.nama ILIKE :search)";
+        $params[':search'] = "\%$search%";
     }
 
-    // Filter berdasarkan tanggal (Mengecek apakah tanggal berada di antara periode sanksi)
-    if (!empty($filter_date)) {
-        $where_clauses[] = ":filter_date BETWEEN s.tgl_mulai AND s.tgl_selesai";
-        $params[':filter_date'] = $filter_date;
+    if (!empty($filter_date)) {$where_clauses[] = ":filter_date BETWEEN s.tgl_mulai AND s.tgl_selesai";
+        $params[':filter_date'] =$filter_date;
     }
 
-    // Gabungkan WHERE jika ada filter yang aktif
     if (count($where_clauses) > 0) {
         $sql .= " WHERE " . implode(" AND ", $where_clauses);
     }
@@ -50,13 +43,12 @@ try {
     
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
-    $sanksi = $stmt->fetchAll();
+    $sanksi =$stmt->fetchAll();
     
 } catch (PDOException $e) {
     die("Error mengambil data sanksi: " . $e->getMessage());
 }
 
-// Array Bulan Indonesia
 $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des'];
 ?>
 
@@ -68,58 +60,68 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
   <title>Sanksi · GOWES</title>
   <link rel="icon" href="../img/logo.png">
   
-  <!-- PATH CSS DIPERBAIKI (Tanpa loader.css) -->
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
 
-  <!-- CUSTOM CSS UNTUK SEARCH BAR AGAR RAPI -->
   <style>
-    .panel-head {
-        display: flex;
-        justify-content: space-between;
+    .date-btn-wrap {
+        position: relative;
+        display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-    .search-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .search-bar input {
-        height: 38px;
-        border: 1px solid #e2e8f0;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: #fff;
+        border: 1.5px solid var(--primary);
         border-radius: 8px;
-        padding: 0 16px;
-        font-family: inherit;
-        font-size: 13px;
-        outline: none;
-        background: #f8fafc;
-        color: #334155;
+        color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
         transition: all 0.2s;
     }
-    .search-bar input:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        background: #fff;
-    }
-    .search-bar button {
+    .date-btn-wrap:hover,
+    .date-btn-wrap.has-date {
         background: var(--primary);
-        color: white;
-        border: none;
-        height: 38px;
-        padding: 0 20px;
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 13px;
-        cursor: pointer;
-        transition: opacity 0.2s;
+        color: #fff;
     }
-    .search-bar button:hover {
-        opacity: 0.9;
+    .date-btn-wrap input[type="date"] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+    .date-btn-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+    @media (max-width: 768px) {
+        .panel-head-tools {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .toolbar-group .input-wrapper {
+            flex: 1;
+            display: flex;
+        }
+        .toolbar-group .inp-cari {
+            width: 100%;
+            min-width: 0;
+        }
     }
   </style>
 </head>
@@ -130,21 +132,27 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
     <aside class="sidebar">
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka atau tutup menu">
 
-      <div>
-        <a class="logo" href="dashboard.php"><img src="../img/logo-white.png" alt="GOWES"></a>
-        <div class="role">Super Admin</div>
+      <div class="sidebar-header">
+        <div>
+          <a class="logo" href="dashboard.php"><img src="../img/logo-white.png" alt="GOWES"></a>
+          <div class="role">Super Admin</div>
+        </div>
+
+        <label class="hamburger" for="nav-toggle" aria-label="Buka menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
       </div>
 
-      <label class="hamburger" for="nav-toggle" aria-label="Buka menu"><span></span><span></span><span></span></label>
-
       <nav class="menu" aria-label="Menu Super Admin">
-        <a href="dashboard.php" class="">Dashboard</a>
-        <a href="unit.php" class="">Unit Go-bike</a>
-        <a href="peminjaman.php" class="">Peminjaman</a>
+        <a href="dashboard.php">Dashboard</a>
+        <a href="unit.php">Unit Go-bike</a>
+        <a href="peminjaman.php">Peminjaman</a>
         <a href="sanksi.php" class="on">Sanksi</a>
-        <a href="laporan.php" class="">Laporan Kondisi</a>
-        <a href="riwayat.php" class="">Riwayat Peminjaman</a>
-        <a href="tambah-petugas-admin.php" class="">Tambah Petugas/Admin</a>
+        <a href="laporan.php">Laporan Kondisi</a>
+        <a href="riwayat.php">Riwayat Peminjaman</a>
+        <a href="tambah-petugas-admin.php">Tambah Petugas/Admin</a>
       </nav>
 
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
@@ -161,18 +169,24 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
       </header>
 
       <section class="panel">
-        <!-- HEADER PANEL DENGAN SEARCH BAR SEJAJAR -->
-        <div class="panel-head">
+        <div class="panel-head-tools">
           <h2>Rekap Sanksi</h2>
           
-          <form method="GET" action="" class="search-bar">
-            <!-- Filter Tanggal -->
-            <input type="date" name="date" value="<?= htmlspecialchars($filter_date) ?>" onchange="this.form.submit()" title="Filter tanggal">
-            
-            <!-- Pencarian Teks -->
-            <input type="search" name="search" placeholder="Cari NIM / Nama..." value="<?= htmlspecialchars($search) ?>">
-            
-            <button type="submit">Cari</button>
+          <form method="GET" action="" class="toolbar-group">
+            <label class="date-btn-wrap <?= !empty($filter_date) ? 'has-date' : '' ?>" title="<?= !empty($filter_date) ? 'Tanggal: ' . htmlspecialchars($filter_date) : 'Filter tanggal' ?>">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <input type="date" name="date" id="dateFilterSanksi" value="<?= htmlspecialchars($filter_date) ?>" onchange="this.form.submit()" onclick="try{this.showPicker()}catch(e){}">
+            </label>
+
+            <div class="input-wrapper">
+                <input type="search" name="search" class="inp-cari" placeholder="Cari NIM / Nama..." value="<?= htmlspecialchars($search) ?>">
+                <button type="submit" class="btn-cari">Cari</button>
+            </div>
           </form>
         </div>
 
@@ -189,18 +203,15 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
             </thead>
             <tbody>
               <?php if (count($sanksi) > 0): ?>
-                <?php foreach ($sanksi as $row): ?>
+                <?php foreach ($sanksi as$row): ?>
                   <?php 
                     $tgl_mulai = strtotime($row['tgl_mulai']);
                     $tgl_selesai = strtotime($row['tgl_selesai']);
-                    $format_mulai = date('d', $tgl_mulai) . ' ' . $bulan_indo[(int)date('m', $tgl_mulai)];
-                    $format_selesai = date('d', $tgl_selesai) . ' ' . $bulan_indo[(int)date('m', $tgl_selesai)];
+                    $format_mulai = date('d',$tgl_mulai) . ' ' . $bulan_indo[(int)date('m',$tgl_mulai)];
+                    $format_selesai = date('d',$tgl_selesai) . ' ' . $bulan_indo[(int)date('m',$tgl_selesai)];
                     
-                    // Logika Aktif: Hari ini harus di antara tgl_mulai dan tgl_selesai
-                    $hari_ini = date('Y-m-d');
-                    $is_aktif = ($hari_ini >= $row['tgl_mulai'] && $hari_ini <= $row['tgl_selesai']);
-                    
-                    $status_class = $is_aktif ? 'chip-bad' : 'chip-ok';
+                    $hari_ini = date('Y-m-d');$is_aktif = ($hari_ini >=$row['tgl_mulai'] && $hari_ini <=$row['tgl_selesai']);
+                    $status_class =$is_aktif ? 'chip-bad' : 'chip-ok';
                   ?>
                   <tr>
                     <td><strong><?= htmlspecialchars($row['no_identitas']) ?></strong></td>
@@ -233,9 +244,7 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
     </main>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL POP-UP LOGOUT                        -->
-  <!-- ========================================== -->
+  <!-- MODAL POP-UP LOGOUT -->
   <div class="modal-overlay" id="logoutModal">
       <div class="modal-content">
           <div class="modal-icon">
@@ -254,8 +263,6 @@ $bulan_indo = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 
       </div>
   </div>
 
-  <!-- JAVASCRIPT EKSTERNAL -->
-  <script src="../assets/js/common.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
 </body>
 </html>

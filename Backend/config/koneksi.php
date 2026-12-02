@@ -1,27 +1,24 @@
 <?php
-// Konfigurasi Database (Sesuaikan dengan pengaturan di DBeaver/Laragon Anda)
-$host   = 'localhost'; // Biasanya localhost atau 127.0.0.1
-$port   = '5432';      // Port default PostgreSQL (MySQL biasanya 3306)
-$dbname = 'db_gowes';
-$user   = 'postgres';  // Username default PostgreSQL di Laragon
-$pass   = 'Igmaida133';          // Password default PostgreSQL di Laragon biasanya kosong, sesuaikan jika Anda mengubahnya
+$host   = getenv('DB_HOST') ?: 'aws-1-ap-northeast-1.pooler.supabase.com';
+$port   = getenv('DB_PORT') ?: '5432';
+$dbname = getenv('DB_NAME') ?: 'postgres';
+$user   = getenv('DB_USER') ?: 'postgres.tksthsjgupcsdepftqab';
+$pass   = getenv('DB_PASS') ?: 'Gowes133122';
 
-// DSN (Data Source Name) untuk PostgreSQL
-$dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
+$dsn = "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=require";
 
-// Opsi PDO
 $options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // Menampilkan error jika ada masalah
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // Mengambil data sebagai array asosiatif
-    PDO::ATTR_EMULATE_PREPARES   => false,                  // Mematikan emulasi prepare statement
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
 ];
 
 try {
-    // Membuat koneksi
     $pdo = new PDO($dsn, $user, $pass, $options);
-    // echo "Koneksi Berhasil!"; // Hapus tanda // jika ingin mengetes koneksi
+    date_default_timezone_set('Asia/Jakarta');
+    $pdo->exec("SET TIME ZONE 'Asia/Jakarta'");
 } catch (\PDOException $e) {
-    // Jika koneksi gagal, tampilkan pesan error
     die("Koneksi database gagal: " . $e->getMessage());
 }
+
 ?>
