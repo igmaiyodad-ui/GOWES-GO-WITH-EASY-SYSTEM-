@@ -95,7 +95,6 @@ function formatTanggalWaktuIndo($dateString)
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     /* Styling untuk Badge Status */
@@ -486,7 +485,6 @@ function formatTanggalWaktuIndo($dateString)
   <!-- JAVASCRIPT -->
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
-  <script src="../assets/js/footer.js"></script>
   <script>
     function bukaKalender(el) {
       const input = el.querySelector('input[type="date"]');

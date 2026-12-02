@@ -42,7 +42,6 @@ $pdo->prepare("UPDATE peminjaman SET status_peminjaman = 'Selesai', waktu_kembal
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
 
   <style>
     /* --- STYLING BADGE / CHIP --- */
@@ -415,7 +414,6 @@ $pdo->prepare("UPDATE peminjaman SET status_peminjaman = 'Selesai', waktu_kembal
   </div>
 
   <script src="../assets/js/countdown.js"></script>
-  <script src="../assets/js/footer.js"></script>
   <script>
     function openLogoutModal() {
       document.getElementById('logoutModal').classList.add('active');

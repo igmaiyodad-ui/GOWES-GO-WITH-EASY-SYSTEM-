@@ -32,7 +32,6 @@ $shelters = $pdo->query($sql_shelter)->fetchAll();
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
   <style>
     @media (max-width: 768px) {
       .main { padding: 16px !important; }
@@ -141,6 +140,5 @@ $shelters = $pdo->query($sql_shelter)->fetchAll();
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
   <script src="../assets/js/loader.js"></script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 </html>

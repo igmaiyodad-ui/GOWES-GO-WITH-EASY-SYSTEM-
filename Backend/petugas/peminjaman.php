@@ -201,7 +201,6 @@ if (!$is_admin) {
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/panel.css">
-    <link rel="stylesheet" href="../assets/css/footer.css">
     <style>
         .qr-tag { background: #e0e7ff; color: #4338ca; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; display: inline-block; }
         .time-normal { color: #4f46e5; font-weight: 600; }
@@ -381,7 +380,6 @@ if (!$is_admin) {
     </div>
 
     <script src="../assets/js/countdown.js"></script>
-    <script src="../assets/js/footer.js"></script>
     <script>
         function openLogoutModal() {
             document.getElementById('logoutModal').classList.add('active');

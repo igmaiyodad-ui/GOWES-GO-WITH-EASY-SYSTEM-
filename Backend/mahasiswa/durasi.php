@@ -73,7 +73,6 @@ $waktu_sekarang = date('H:i');
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
   
   <style>
       /* --- PERBAIKAN JARAK (MARGIN) --- */
@@ -166,7 +165,6 @@ $waktu_sekarang = date('H:i');
   </main>
 
   <script src="../assets/js/common.js"></script>
-  <script src="../assets/js/footer.js"></script>
   
   <script>
       document.addEventListener("DOMContentLoaded", function() {

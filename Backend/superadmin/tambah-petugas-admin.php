@@ -88,7 +88,6 @@ try {
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
   
   <style>
       .alert-success { background: #ecfdf5; color: #047857; padding: 14px 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #a7f3d0; font-size: 14px; font-weight: 500; }
@@ -527,7 +526,6 @@ try {
   
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>
