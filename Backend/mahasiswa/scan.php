@@ -17,9 +17,13 @@ $active_loan = $stmtCheck->fetch();
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scan QR · GOWES</title>
   <link rel="icon" href="../img/logo.png">
-  <link rel="stylesheet" href="../assets/css/fonts.css"><link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/mahasiswa.css"><link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/mahasiswa.css">
+  <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
 </head>
 <body class="user scan-page">
@@ -65,5 +69,6 @@ $active_loan = $stmtCheck->fetch();
   </nav>
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/scan.js"></script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 </html>

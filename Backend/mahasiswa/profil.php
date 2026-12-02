@@ -50,6 +50,7 @@ try {
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="user ">
@@ -87,7 +88,8 @@ try {
           <div class="rows">
             <div class="row"><span class="k">NIM</span><span class="v"><?= htmlspecialchars($user['no_identitas']) ?></span></div>
             <div class="row"><span class="k">Nama</span><span class="v"><?= htmlspecialchars($user['nama']) ?></span></div>
-            <div class="row"><span class="k">Peran</span><span class="v"><?= htmlspecialchars($user['jenis_peminjam']) ?></span></div>
+            <div class="row"><span class="k">No. Telepon</span><span class="v"><?= htmlspecialchars(!empty($user['no_telp']) ? $user['no_telp'] : '-') ?></span></div>
+            <div class="row"><span class="k">Alamat</span><span class="v"><?= htmlspecialchars(!empty($user['alamat']) ? $user['alamat'] : '-') ?></span></div>
           </div>
         </div>
         
@@ -138,5 +140,6 @@ try {
 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/profil.js"></script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 </html>

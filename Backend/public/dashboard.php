@@ -75,6 +75,7 @@ try {
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="user ">
@@ -245,5 +246,6 @@ try {
   </nav>
 
   <script src="../assets/js/loader.js"></script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 </html>
