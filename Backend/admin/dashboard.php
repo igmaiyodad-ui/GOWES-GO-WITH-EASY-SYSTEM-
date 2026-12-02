@@ -217,6 +217,7 @@ $shelters = $pdo->query(
     function openLogoutModal() { document.getElementById('logoutModal').classList.add('active'); }
     function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('active'); }
   </script>
+  <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>

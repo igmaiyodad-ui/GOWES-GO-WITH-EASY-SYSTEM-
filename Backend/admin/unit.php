@@ -557,6 +557,7 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/logout-modal.js"></script>
     <script src="../assets/js/cetak_qr.js"></script>
+    <script src="../assets/js/footer.js"></script>
 </body>
 
 </html>
