@@ -159,10 +159,10 @@ insert into petugas(id_superadmin, id_shelter, username, password) values
 (1, 1, 'petugas_shelter1', 'shelter1'),
 (1, 2, 'petugas_shelter2', 'shelter2');
 -- peminjam
-insert into peminjam (no_identitas, nama, password) values
-('254107060087', 'Callista Dinar Kushermyla', '254107060087'),
-('254107060150', 'Farrel Raissa Ermanto', '254107060150'),
-('254107060077', 'Luthfiyanna Nuha Syahada', '254107060077'),
+insert into peminjam (no_identitas, nama, password, no_telp, jurusan) values
+('254107060087', 'Callista Dinar Kushermyla', '254107060087', '081357581800'),
+('254107060150', 'Farrel Raissa Ermanto', '254107060150', '082334206401'),
+('254107060077', 'Luthfiyanna Nuha Syahada', '254107060077', '089681882272'),
 ('254107060099', 'Muhammad Fakhri Al Fawwaz', '254107060099'),
 ('254107060003', 'Reffi Dwino Igmaiyoda', '254107060003');
 
