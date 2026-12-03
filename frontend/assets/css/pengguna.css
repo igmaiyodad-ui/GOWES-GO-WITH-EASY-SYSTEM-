@@ -1,0 +1,10 @@
+/* MANAJEMEN PENGGUNA (admin/pengguna.html) */
+.act-btn { width: 30px; height: 30px; border: 0; border-radius: 8px; display: inline-grid; place-items: center; cursor: pointer; }
+.act-btn svg { width: 16px; height: 16px; }
+.act-btn.edit { background: var(--warn-bg); color: var(--orange); }
+.act-btn.del { background: var(--bad-bg); color: var(--red); }
+.act-btn:hover { filter: brightness(.95); }
+.modal-sub { margin: -6px 0 10px; font-size: 12px; color: var(--muted); }
+.modal-btns { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+.modal-btns .modal-cancel { padding: 0 34px; height: 42px; border-radius: 12px; border: 1px solid var(--tint); background: #fff; color: var(--primary); font: 600 14px inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(58,50,165,.15); }
+.modal-btns .modal-ok { width: auto; padding: 0 26px; margin: 0; }
