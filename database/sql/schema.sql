@@ -14,6 +14,7 @@ CREATE TABLE admin (
 	id_superadmin INT NOT NULL,
 	username VARCHAR(50) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
+	status_aktif VARCHAR(20) NOT NULL,
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin)
 );
@@ -21,7 +22,6 @@ CREATE TABLE admin (
 -- 3. Tabel Shelter
 CREATE TABLE shelter (
 	id_shelter SERIAL PRIMARY KEY,
-	id_superadmin INT NOT NULL,
 	nama_shelter VARCHAR(50) NOT NULL,
 	lokasi VARCHAR(100) NOT NULL
 );
@@ -33,6 +33,7 @@ CREATE TABLE petugas (
 	id_shelter INT NOT NULL,
 	username VARCHAR(30) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
+	status_aktif VARCHAR(20) NOT NULL,
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter)
@@ -54,13 +55,15 @@ CREATE TABLE sepeda (
 CREATE TABLE peminjam (
 	id_peminjam SERIAL PRIMARY KEY,
 	id_superadmin INT NOT NULL,
+	id_admin INT NOT NULL,
 	no_identitas VARCHAR(20) NOT NULL UNIQUE,
 	nama VARCHAR(50) NOT NULL,
 	password VARCHAR(255) NOT NULL,
 	no_telp VARCHAR(15) NOT NULL UNIQUE,
 	jurusan VARCHAR(50) NOT NULL,
 
-	FOREIGN KEY(id_superadmin) REFERENCES superadmin(id_superadmin)
+	FOREIGN KEY(id_superadmin) REFERENCES superadmin(id_superadmin),
+	FOREIGN KEY(id_admin) REFERENCES admin(id_admin)
 );
 
 -- 7. Tabel Peminjaman 
@@ -101,7 +104,6 @@ CREATE TABLE laporan_kondisi (
 CREATE TABLE sanksi (
 	id_sanksi SERIAL PRIMARY KEY,
 	id_peminjam INT NOT NULL,
-	id_admin INT NOT NULL,
 	jenis_tanggungan VARCHAR(50) NOT NULL,
 	tgl_mulai DATE NOT NULL,
 	tgl_selesai DATE NOT NULL,
