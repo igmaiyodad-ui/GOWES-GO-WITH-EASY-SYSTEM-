@@ -54,8 +54,8 @@ CREATE TABLE sepeda (
 -- 6. Tabel Peminjam
 CREATE TABLE peminjam (
 	id_peminjam SERIAL PRIMARY KEY,
-	id_superadmin INT NOT NULL,
-	id_admin INT NOT NULL,
+	id_superadmin INT,
+	id_admin INT,
 	no_identitas VARCHAR(20) NOT NULL UNIQUE,
 	nama VARCHAR(50) NOT NULL,
 	password VARCHAR(255) NOT NULL,
