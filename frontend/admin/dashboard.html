@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/grafik.css">
 </head>
 
 <body class="admin" data-peran="admin">
@@ -37,6 +38,7 @@
         <a href="sanksi.html" class="">Sanksi</a>
         <a href="laporan.html" class="">Laporan Kondisi</a>
         <a href="riwayat.html" class="">Riwayat Peminjaman</a>
+        <a href="pengguna.html" class="">Manajemen Pengguna</a>
       </nav>
 
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
@@ -127,9 +129,41 @@
         </div>
       </section>
 
+      <section class="panel stat-panel">
+        <h2>Statistik Peminjaman</h2>
+        <p>Menampilkan empat grafik untuk memantau layanan Go-bike, yaitu jumlah peminjaman, perbandingan pengembalian tepat waktu dan terlambat, unit yang paling sering dipinjam, serta peminjaman pada tiap shelter.</p>
+
+        <div class="chart-card">
+          <h3>Jumlah Peminjaman</h3>
+          <p class="sub">Jumlah peminjaman setiap hari pada periode tertentu.</p>
+          <div class="chart-box tall"><canvas id="chartJumlah"></canvas></div>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-card">
+            <h3>Tepat Waktu vs Terlambat</h3>
+            <p class="sub">Dari 100 total peminjaman selama bulan Desember.</p>
+            <div class="chart-box mid"><canvas id="chartPie"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Peminjaman Per Shelter</h3>
+            <p class="sub">Total peminjaman di tiap shelter pada periode tertentu</p>
+            <div class="chart-box mid"><canvas id="chartShelter"></canvas></div>
+          </div>
+        </div>
+
+        <div class="chart-card full">
+          <h3>Unit Paling Sering Dipinjam</h3>
+          <p class="sub">Unit Go-bike dengan frekuensi peminjaman tertinggi</p>
+          <div class="chart-box bars"><canvas id="chartSering"></canvas></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="../assets/js/grafik.js"></script>
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/modal.js"></script>

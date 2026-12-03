@@ -1,0 +1,18 @@
+/* GRAFIK dashboard (petugas, admin, superadmin) — dipakai bersama assets/js/grafik.js */
+.stat-panel { margin-top: 20px; }
+.stat-panel > h2 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.stat-panel > p { margin: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.chart-card { background: #f8f8fc; border: 1px solid var(--tint); border-radius: 16px; padding: 14px 18px 12px; box-shadow: 0 2px 6px rgba(58, 50, 165, .12); min-width: 0; }
+.chart-card h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--primary); }
+.chart-card .sub { margin: 2px 0 8px; font-size: 12px; color: var(--muted); }
+.chart-box { position: relative; width: 100%; }
+.chart-box.tall { height: 300px; }
+.chart-box.mid { height: 210px; }
+.chart-box.bars { height: 380px; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.chart-card + .chart-card.full { margin-top: 14px; }
+@media (max-width: 767px) {
+  .chart-row { grid-template-columns: 1fr; }
+  .chart-box.tall { height: 260px; }
+  .chart-box.bars { height: 340px; }
+}
