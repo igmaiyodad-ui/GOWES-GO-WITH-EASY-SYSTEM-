@@ -155,6 +155,7 @@ if ($filter_status !== '') {
         <a href="pengembalian.php" class="on">Pengembalian</a>
         <a href="sanksi.php">Sanksi</a>
         <a href="laporan.php">Laporan Kondisi</a>
+        <a href="riwayat.php">Riwayat Peminjaman</a>
       </nav>
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
     </aside>
