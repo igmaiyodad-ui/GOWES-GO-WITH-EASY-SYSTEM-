@@ -53,7 +53,6 @@ try {
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
   
   <style>
       /* Style untuk halaman peringatan waktu habis */
@@ -143,6 +142,5 @@ try {
           }, 1000);
       });
   </script>
-  <script src="../assets/js/footer.js"></script>
 </body>
 </html>
