@@ -14,7 +14,7 @@ CREATE TABLE admin (
 	id_superadmin INT NOT NULL,
 	username VARCHAR(50) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
-	status_aktif VARCHAR(20) NOT NULL,
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin)
 );
@@ -33,7 +33,7 @@ CREATE TABLE petugas (
 	id_shelter INT NOT NULL,
 	username VARCHAR(30) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
-	status_aktif VARCHAR(20) NOT NULL,
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter)
@@ -61,6 +61,7 @@ CREATE TABLE peminjam (
 	password VARCHAR(255) NOT NULL,
 	no_telp VARCHAR(15) NOT NULL UNIQUE,
 	jurusan VARCHAR(50) NOT NULL,
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
 
 	FOREIGN KEY(id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY(id_admin) REFERENCES admin(id_admin)
