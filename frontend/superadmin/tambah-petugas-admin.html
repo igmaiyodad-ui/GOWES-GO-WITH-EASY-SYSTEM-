@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tambah Petugas/Admin · GOWES</title>
+  <title>Manajemen Pengguna · GOWES</title>
   <link rel="icon" href="../img/logo.png">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
+  <link rel="stylesheet" href="../assets/css/pengguna.css">
 </head>
 
 <body class="admin" data-peran="superadmin">
@@ -37,7 +38,7 @@
         <a href="sanksi.html">Sanksi</a>
         <a href="laporan.html">Laporan Kondisi</a>
         <a href="riwayat.html">Riwayat Peminjaman</a>
-        <a href="tambah-petugas-admin.html" class="on">Tambah Petugas/Admin</a>
+        <a href="tambah-petugas-admin.html" class="on">Manajemen Pengguna</a>
       </nav>
 
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
@@ -47,18 +48,18 @@
     <main class="main">
       <header class="topbar-a">
         <div>
-          <h1>Tambah Petugas/Admin</h1>
-          <p>Data Petugas/Admin Go-bike</p>
+          <h1>Manajemen Pengguna</h1>
+          <p>Data Peminjam/Petugas/Admin Go-bike</p>
         </div>
         <span class="pill">Super Admin</span>
       </header>
 
-      <!-- ===== TABEL PETUGAS: Shelter + Nomor Identitas + Nama (password tidak ditampilkan) ===== -->
+      <!-- ===== TABEL PETUGAS: Shelter, Username, Status (password tidak ditampilkan) ===== -->
       <section class="panel" id="panel-petugas">
         <div class="panel-head">
           <h2>Data Petugas Go-bike</h2>
           <div class="tools">
-            <button type="button" class="icon-btn solid" data-open="m-tambah-petugas" title="Tambah Petugas" aria-label="Tambah Petugas"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+            <button type="button" class="btn-sm solid" data-open="m-tambah-petugas" title="Tambah Petugas" aria-label="Tambah Petugas">+ Add</button>
             <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
           </div>
         </div>
@@ -67,33 +68,59 @@
             <thead>
               <tr>
                 <th>Shelter</th>
-                <th>Nama</th>
-                <th>Nomor Identitas</th>
+                <th>Username</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Shelter 1 (Gedung AA)</td>
-                <td>Satpam 1</td>
-                <td>2441070891111</td>
+                <td>Shelter 1</td>
+                <td>Petugas_Shelter1</td>
+                <td><span class="chip chip-ok">Aktif</span></td>
               </tr>
               <tr>
-                <td>Shelter 2 (Gedung Sipil)</td>
-                <td>Satpam 2</td>
-                <td>244107060014</td>
+                <td>Shelter 2</td>
+                <td>Petugas_Shelter2</td>
+                <td><span class="chip chip-ok">Aktif</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- ===== TABEL ADMIN: Nomor Identitas + Nama (password tidak ditampilkan) ===== -->
+      <!-- ===== TABEL ADMIN: Username, Status (password tidak ditampilkan) ===== -->
       <section class="panel" id="panel-admin">
         <div class="panel-head">
           <h2>Data Admin Go-bike</h2>
           <div class="tools">
-            <button type="button" class="icon-btn solid" data-open="m-tambah-admin" title="Tambah Admin" aria-label="Tambah Admin"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
-            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari admin"></label>
+            <button type="button" class="btn-sm solid" data-open="m-tambah-admin" title="Tambah Admin" aria-label="Tambah Admin">+ Add</button>
+            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Admin</td>
+                <td><span class="chip chip-ok">Aktif</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-peminjam">
+        <div class="panel-head">
+          <h2>Data Peminjam Go-bike</h2>
+          <div class="tools">
+            <button type="button" class="btn-sm solid" data-open="m-tambah-peminjam">+ Add</button>
+            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
           </div>
         </div>
         <div class="table-wrap">
@@ -102,74 +129,120 @@
               <tr>
                 <th>Nama</th>
                 <th>Nomor Identitas</th>
+                <th>No. Telp</th>
+                <th>Jurusan</th>
+                <th>Status</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Farrel Raissa</td>
-                <td>2441070891111</td>
-              </tr>
-              <tr>
-                <td>Reffi Dwino</td>
-                <td>244107060014</td>
+                <td>Ahwa Maulana Putra</td>
+                <td>254107060166</td>
+                <td>087542678</td>
+                <td>Teknologi Informasi</td>
+                <td><span class="chip chip-ok">Aktif</span></td>
+                <td><div class="actions"><button type="button" class="act-btn edit" title="Ubah" aria-label="Ubah"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l8.2-8.2a1.6 1.6 0 0 0-2.3-2.3L4.7 13.7 4 16z"/><path d="m12 6.5 1.5 1.5"/></svg></button><button type="button" class="act-btn del" title="Hapus" aria-label="Hapus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6M8.5 9v4.5M11.5 9v4.5"/></svg></button></div></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- ===== DIALOG TAMBAH PETUGAS: Letak Shelter, Nomor Identitas, Nama, Password ===== -->
+      <!-- ===== DIALOG TAMBAH PETUGAS: Letak Shelter, Nomor Identitas (username), Password ===== -->
       <div class="modal" id="m-tambah-petugas" role="dialog" aria-modal="true" aria-labelledby="m-tambah-petugas-t">
         <div class="modal-box">
-          <h2 id="m-tambah-petugas-t">Tambah Petugas Go-bike?</h2>
-          <form class="modal-form" data-tambah="panel-petugas" novalidate>
+          <h2 id="m-tambah-petugas-t">Tambah Petugas Go-bike</h2>
+          <p class="modal-sub">Isi data petugas baru di bawah ini.</p>
+          <form class="modal-form" data-tambah="panel-petugas" data-cols="shelter,nim" novalidate>
             <label class="fld">
               <span>Letak Shelter</span>
               <select name="shelter" required>
-                <option value="" disabled selected>Pilih shelter</option>
-                <option value="Shelter 1">Shelter 1 (Gedung AA)</option>
-                <option value="Shelter 2">Shelter 2 (Gedung Sipil)</option>
+                <option value="" disabled selected>-- Pilih Shelter --</option>
+                <option value="Shelter 1">Shelter 1</option>
+                <option value="Shelter 2">Shelter 2</option>
               </select>
             </label>
-            <label class="fld">
-              <span>Nama</span>
-              <input type="text" name="nama" required>
-            </label>
-            <label class="fld">
-              <span>Nomor Identitas</span>
-              <input type="text" name="nim" inputmode="numeric" required>
-            </label>
-            <label class="fld">
-              <span>Password</span>
-              <input type="password" name="password" autocomplete="new-password" required>
-            </label>
-            <button type="submit" class="modal-ok">Konfirmasi</button>
+            <label class="fld"><span>Nomor Identitas (username)</span><input type="text" name="nim" placeholder="Masukkan Username" required></label>
+            <label class="fld"><span>Password</span><input type="password" name="password" autocomplete="new-password" placeholder="Masukkan Password" required></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel" data-close>Batal</button>
+              <button type="submit" class="modal-ok">Simpan Petugas</button>
+            </div>
           </form>
         </div>
       </div>
 
-      <!-- ===== DIALOG TAMBAH ADMIN: Nomor Identitas, Nama, Password ===== -->
+      <!-- ===== DIALOG TAMBAH ADMIN: Nomor Identitas (username), Password ===== -->
       <div class="modal" id="m-tambah-admin" role="dialog" aria-modal="true" aria-labelledby="m-tambah-admin-t">
         <div class="modal-box">
-          <h2 id="m-tambah-admin-t">Tambah Admin Go-bike?</h2>
-          <form class="modal-form" data-tambah="panel-admin" novalidate>
-            <label class="fld">
-              <span>Nama</span>
-              <input type="text" name="nama" required>
-            </label>
-            <label class="fld">
-              <span>Nomor Identitas</span>
-              <input type="text" name="nim" inputmode="numeric" required>
-            </label>
-            <label class="fld">
-              <span>Password</span>
-              <input type="password" name="password" autocomplete="new-password" required>
-            </label>
-            <button type="submit" class="modal-ok">Konfirmasi</button>
+          <h2 id="m-tambah-admin-t">Tambah Admin Go-bike</h2>
+          <p class="modal-sub">Isi data admin baru di bawah ini.</p>
+          <form class="modal-form" data-tambah="panel-admin" data-cols="nim" novalidate>
+            <label class="fld"><span>Nomor Identitas (username)</span><input type="text" name="nim" placeholder="Masukkan Username" required></label>
+            <label class="fld"><span>Password</span><input type="password" name="password" autocomplete="new-password" placeholder="Masukkan Password" required></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel" data-close>Batal</button>
+              <button type="submit" class="modal-ok">Simpan Admin</button>
+            </div>
           </form>
         </div>
       </div>
 
+      <!-- ===== DIALOG EDIT PETUGAS (buka dengan klik baris petugas) ===== -->
+      <div class="modal" id="m-edit-petugas" role="dialog" aria-modal="true" aria-labelledby="m-edit-petugas-t">
+        <div class="modal-box">
+          <h2 id="m-edit-petugas-t">Edit Data Petugas</h2>
+          <p class="modal-sub">Perbarui Data Petugas Dibawah Ini</p>
+          <form class="modal-form" data-edit="panel-petugas" novalidate>
+            <label class="fld">
+              <span>Letak Shelter</span>
+              <select name="shelter" required>
+                <option value="" disabled selected>-- Pilih Shelter --</option>
+                <option value="Shelter 1">Shelter 1</option>
+                <option value="Shelter 2">Shelter 2</option>
+              </select>
+            </label>
+            <label class="fld"><span>Nomor Identitas (username)</span><input type="text" name="nim" placeholder="Masukkan NIM / Username" required></label>
+            <label class="fld"><span>Password <small>(Kosongkan jika tidak diubah)</small></span><input type="password" name="password" autocomplete="new-password" placeholder="Masukkan Password Baru" ></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel" data-close>Batal</button>
+              <button type="submit" class="modal-ok">Simpan Perubahan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== DIALOG TAMBAH DATA PEMINJAM ===== -->
+      <div class="modal" id="m-tambah-peminjam" role="dialog" aria-modal="true" aria-labelledby="m-tambah-peminjam-t">
+        <div class="modal-box">
+          <h2 id="m-tambah-peminjam-t">Tambah Data Peminjam</h2>
+          <p class="modal-sub">Isi data peminjam baru di bawah ini.</p>
+          <form class="modal-form" id="form-peminjam" novalidate>
+            <label class="fld"><span>Nomor Identitas (username)</span><input type="text" name="nim" inputmode="numeric" placeholder="Masukkan NIM / Username" required></label>
+            <label class="fld"><span>Nama Lengkap</span><input type="text" name="nama" placeholder="Masukkan Nama Lengkap" required></label>
+            <label class="fld"><span>Nomor Telepon</span><input type="tel" name="telp" inputmode="tel" placeholder="Masukkan Nomor Telepon" required></label>
+            <label class="fld"><span>Password</span><input type="password" name="password" autocomplete="new-password" placeholder="Masukkan Password" required></label>
+            <label class="fld">
+              <span>Jurusan</span>
+              <select name="jurusan" required>
+                <option value="" disabled selected>-- Pilih Jurusan --</option>
+                <option>Teknologi Informasi</option>
+                <option>Teknik Elektro</option>
+                <option>Teknik Mesin</option>
+                <option>Teknik Sipil</option>
+                <option>Akuntansi</option>
+                <option>Administrasi Niaga</option>
+                <option>Teknik Kimia</option>
+              </select>
+            </label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel" data-close>Batal</button>
+              <button type="submit" class="modal-ok">Simpan Peminjam</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -177,6 +250,8 @@
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/modal.js"></script>
   <script src="../assets/js/tambah-petugas.js"></script>
+  <script src="../assets/js/dropdown.js"></script>
+  <script src="../assets/js/pengguna.js"></script>
 
   <div class="modal-overlay" id="logoutModal">
     <div class="modal-content">

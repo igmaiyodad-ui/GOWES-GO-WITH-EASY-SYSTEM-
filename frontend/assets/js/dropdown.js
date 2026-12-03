@@ -71,6 +71,10 @@
       sync(); buka(false); btn.focus();
     }
 
+    /* <select> asli ada di dalam <label class="fld">: klik di dalam dropdown buatan akan diteruskan label
+       ke <select> itu dan membuka daftar bawaan browser (user harus klik dua kali). Batalkan teruskannya. */
+    wrap.addEventListener('click', function (e) { e.preventDefault(); });
+
     btn.addEventListener('click', function () {
       var mau = list.hidden;
       semua.forEach(function (d) { d.tutup(); });
