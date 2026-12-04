@@ -895,3 +895,8 @@ button.btn-sm {
   .tbl td:last-child:has(.btn-sm), .tbl th:last-child { display: none !important; }
 }
 @media (max-width: 640px) { .panel-head, .search-row { flex-wrap: wrap; gap: 10px; } .panel-head .tools, .search-row .tools { flex-wrap: wrap; width: 100%; margin-left: 0; } .tool-search { flex: 1 1 160px; min-width: 0; } }
+
+/* Tombol KTM & tombol yang sudah/belum boleh ditekan */
+.btn-sm.is-disabled, .btn-sm:disabled, .btn-sm[aria-disabled="true"] { background: #e6e6ee; color: #9a9aae; border-color: transparent; box-shadow: none; cursor: not-allowed; }
+.btn-sm.ktm { cursor: pointer; }
+td .actions { display: flex; flex-wrap: wrap; gap: 8px; }
