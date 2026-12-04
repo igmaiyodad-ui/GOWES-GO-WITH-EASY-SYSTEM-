@@ -129,7 +129,7 @@
 
       <section class="panel stat-panel">
         <h2>Statistik Peminjaman</h2>
-        <p>Menampilkan tiga grafik untuk memantau layanan Go-bike, yaitu jumlah peminjaman, perbandingan pengembalian tepat waktu dan terlambat, peminjaman pada tiap shelter.</p>
+        <p>Menampilkan empat grafik untuk memantau layanan Go-bike, yaitu jumlah peminjaman, perbandingan pengembalian tepat waktu dan terlambat, unit yang paling sering dipinjam, serta peminjaman pada tiap shelter.</p>
 
         <div class="chart-card">
           <h3>Jumlah Peminjaman</h3>
@@ -148,6 +148,12 @@
             <p class="sub">Total peminjaman di tiap shelter pada periode tertentu</p>
             <div class="chart-box mid"><canvas id="chartShelter"></canvas></div>
           </div>
+        </div>
+
+        <div class="chart-card full">
+          <h3>Unit Paling Sering Dipinjam</h3>
+          <p class="sub">Unit Go-bike dengan frekuensi peminjaman tertinggi</p>
+          <div class="chart-box bars"><canvas id="chartSering"></canvas></div>
         </div>
       </section>
 
