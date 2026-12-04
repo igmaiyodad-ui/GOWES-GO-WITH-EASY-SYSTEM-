@@ -15,11 +15,15 @@ document.addEventListener('DOMContentLoaded', function () {
     function saring() {
       var q = cari ? cari.value.toLowerCase() : '';
       var t = tgl ? formatTanggal(tgl.value).toLowerCase() : '';
+      var fw = document.querySelector('.filter-wrap');
+      var st = fw ? (fw.dataset.value || '').toLowerCase() : '';
       cakupan.querySelectorAll('table.tbl tbody tr').forEach(function (tr) {
         var teks = tr.textContent.toLowerCase();
-        tr.style.display = (!q || teks.indexOf(q) > -1) && (!t || teks.indexOf(t) > -1) ? '' : 'none';
+        var ok = !st || (tr.dataset.status || '').toLowerCase() === st;
+        tr.style.display = ok && (!q || teks.indexOf(q) > -1) && (!t || teks.indexOf(t) > -1) ? '' : 'none';
       });
     }
     input.addEventListener(input.type === 'date' ? 'change' : 'input', saring);
+    document.addEventListener('gowes:status', saring);
   });
 });

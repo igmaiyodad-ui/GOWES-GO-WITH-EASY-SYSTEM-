@@ -831,3 +831,21 @@ button.btn-sm {
 .detail-box .modal-btns { display: flex; justify-content: center; margin-top: 18px; }
 .detail-tutup { padding: 0 34px; height: 42px; border-radius: 12px; border: 0; background: var(--primary); color: #fff; font: 600 14px inherit; cursor: pointer; }
 .detail-tutup:hover { background: var(--primary-dark); }
+
+/* ---------- bar Verifikasi Bukti / Riwayat: filter status, kalender, cari + tombol Cari, Ekspor ---------- */
+.search-row .tools { margin-left: auto; }
+.filter-wrap { position: relative; }
+.filter-wrap .icon-btn { border: 0; padding: 0; font: inherit; }
+.filter-wrap .icon-btn.active { background: var(--primary); color: #fff; }
+.filter-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 160px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,26,.15); }
+.filter-menu[hidden] { display: none; }
+.filter-menu li { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.filter-menu li:hover { background: var(--tint); }
+.filter-menu li.on { background: var(--primary); color: #fff; font-weight: 600; }
+.tool-search.has-btn { padding: 0 4px 0 12px; gap: 8px; }
+.tool-search.has-btn input { width: 120px; }
+.tool-search.has-btn .btn-sm { height: 28px; padding: 0 14px; display: inline-flex; align-items: center; }
+.btn-sm.ekspor { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; }
+.btn-sm.ekspor svg { width: 16px; height: 16px; }
+.btn-sm.ekspor .chev { width: 10px; height: 10px; }
+@media (max-width: 1100px) { .search-row .tools { margin-left: 0; flex: 1 1 100%; flex-wrap: wrap; } }
