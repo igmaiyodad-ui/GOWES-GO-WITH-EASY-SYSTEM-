@@ -269,3 +269,10 @@
 .btn-cancel:hover { background: #f8fafc; border-color: #cbd5e1; }
 .btn-confirm { flex: 1; padding: 14px; border-radius: 12px; border: none; background: #ef4444; color: #ffffff; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s ease; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
 .btn-confirm:hover { background: #dc2626; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+
+/* nama + avatar di navbar = link ke profil (menggantikan tab Profil di desktop) */
+@media (min-width: 768px) {
+  a.who { color: inherit; padding: 4px 4px 4px 14px; border-radius: 999px; transition: background .15s; }
+  a.who:hover, a.who.on { background: var(--tint); }
+  a.who.on { color: var(--primary); }
+}
