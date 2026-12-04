@@ -9,9 +9,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var IDENTITAS = [['No. Identitas', 'nim'], ['Nama', 'nama'], ['No. Telp', 'telp'],
                    ['Jurusan', 'jurusan'], ['Unit', 'unit'], ['Shelter', 'shelter']];
   var JENIS = {
-    peminjaman: { judul: 'Detail Peminjaman', tutup: 'Keluar',
+    peminjaman: { judul: 'Detail Peminjaman', tutup: 'Tutup',
       isi: [['Waktu Pinjam', 'mulai'], ['Batas Kembali', 'batas'], ['Durasi', 'durasi'], ['Status', 'status']] },
-    pengembalian: { judul: 'Detail Pengembalian', tutup: 'Keluar',
+    pengembalian: { judul: 'Detail Pengembalian', tutup: 'Tutup',
       isi: [['Waktu Pengembalian', 'kembali'], ['Batas Kembali', 'batas'], ['Durasi', 'durasi'], ['Status', 'status']] },
     riwayat: { judul: 'Detail Riwayat Peminjaman', tutup: 'Tutup',
       isi: [['Waktu Peminjaman', 'mulai'], ['Waktu Pengembalian', 'kembali'], ['Durasi', 'durasi'],
@@ -39,7 +39,9 @@ document.addEventListener('DOMContentLoaded', function () {
       judul.textContent = j.judul;
       tutupBtn.textContent = j.tutup;
       daftar.innerHTML = IDENTITAS.concat(j.isi).map(function (f) {
-        return '<div><dt>' + f[0] + '</dt><dd>' + esc(b.dataset[f[1]] || '-') + '</dd></div>';
+        var v = b.dataset[f[1]];
+        if (f[1] === 'shelter' && !v) { var u = (b.dataset.unit || '').match(/\d+$/); v = u ? (parseInt(u[0], 10) <= 4 ? 'Shelter 1' : 'Shelter 2') : ''; }
+        return '<div><dt>' + f[0] + '</dt><dd>' + esc(v || '-') + '</dd></div>';
       }).join('');
       modal.classList.add('open');
       tutupBtn.focus();

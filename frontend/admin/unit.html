@@ -127,52 +127,36 @@
         </div>
       </section>
 
-      <!-- ===== MODAL: UBAH STATUS ===== -->
+      <!-- ===== DIALOG UBAH UNIT ===== -->
       <div class="modal" id="m-ubah" role="dialog" aria-modal="true" aria-labelledby="m-ubah-t">
-        <div class="modal-box">
-          <h2 id="m-ubah-t">Ubah Status Go-bike?</h2>
-          <div class="unit-card">
-            <small>ID Go-bike</small>
-            <b data-modal="id">GB-03</b>
-            <span data-modal="lokasi">Shelter 1 · Pos Satpam Gedung Direktorat AA</span>
-          </div>
-          <form class="modal-form" onsubmit="return false">
-            <label class="fld grey">
-              <span>Kondisi terakhir Go-bike</span>
-              <input name="kondisi" placeholder="Kondisi terakhir Go-bike" type="text">
-            </label>
-            <label class="fld tint">
-              <span class="sr">Status Go-bike</span>
-              <select name="status" aria-label="Status Go-bike">
-                <option value="">Status Go-bike</option>
-                <option>Tersedia</option>
-                <option>Dipinjam</option>
-                <option>Perawatan</option>
-              </select>
-            </label>
-            <button type="submit" class="modal-ok" data-close>Konfirmasi</button>
+        <div class="modal-box wide">
+          <h2 id="m-ubah-t">Ubah Unit Go-bike</h2>
+          <p class="modal-sub">Perbarui shelter dan status unit Go-bike.</p>
+          <form class="modal-form" novalidate>
+            <label class="fld"><span>ID Go-bike</span><input type="text" name="id" readonly></label>
+            <label class="fld"><span>Shelter</span><select name="shelter"><option value="" disabled selected>-- Pilih Shelter --</option><option>Shelter 1 - Pos Satpam Gedung Direktorat AA</option><option>Shelter 2 - Pos Satpam Gedung Teknik Sipil</option></select></label>
+            <label class="fld"><span>Status</span><select name="status"><option value="" disabled selected>-- Pilih Status --</option><option>Tersedia</option><option>Dipinjam</option><option>Perawatan</option></select></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel">Batal</button>
+              <button type="submit" class="modal-ok">Simpan Perubahan</button>
+            </div>
           </form>
         </div>
       </div>
 
-      <!-- ===== MODAL: TAMBAH UNIT ===== -->
+      <!-- ===== DIALOG TAMBAH UNIT ===== -->
       <div class="modal" id="m-tambah-unit" role="dialog" aria-modal="true" aria-labelledby="m-tambah-unit-t">
-        <div class="modal-box">
-          <h2 id="m-tambah-unit-t">Tambah Unit Go-bike?</h2>
-          <form class="modal-form" onsubmit="return false">
-            <label class="fld ">
-              <span>Letak Shelter</span>
-              <input type="text">
-            </label>
-            <label class="fld ">
-              <span>Merk Sepeda</span>
-              <input type="text">
-            </label>
-            <label class="fld ">
-              <span>Jumlah Sepeda</span>
-              <input type="number">
-            </label>
-            <button type="submit" class="modal-ok" data-close>Konfirmasi</button>
+        <div class="modal-box wide">
+          <h2 id="m-tambah-unit-t">Tambah Unit Go-bike</h2>
+          <p class="modal-sub">Isi data unit Go-bike baru di bawah ini.</p>
+          <form class="modal-form" novalidate>
+            <label class="fld"><span>ID Go-bike (otomatis)</span><input type="text" name="id" readonly></label>
+            <label class="fld"><span>Shelter</span><select name="shelter"><option value="" disabled selected>-- Pilih Shelter --</option><option>Shelter 1 - Pos Satpam Gedung Direktorat AA</option><option>Shelter 2 - Pos Satpam Gedung Teknik Sipil</option></select></label>
+            <label class="fld"><span>Status awal</span><input type="text" name="status" value="Tersedia" readonly></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel">Batal</button>
+              <button type="submit" class="modal-ok">Simpan Unit</button>
+            </div>
           </form>
         </div>
       </div>
@@ -184,6 +168,7 @@
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/modal.js"></script>
   <script src="../assets/js/dropdown.js"></script>
+  <script src="../assets/js/unit.js"></script>
 
   <div class="modal-overlay" id="logoutModal">
     <div class="modal-content">

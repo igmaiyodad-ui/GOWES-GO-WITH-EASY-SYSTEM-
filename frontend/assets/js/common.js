@@ -76,3 +76,22 @@
     });
   });
 })();
+
+/* GOWES-LABEL — isi data-label tiap <td> dari <th> supaya tabel di HP (<=640px) tampil sebagai kartu berlabel. */
+(function () {
+  'use strict';
+  function beri(t) {
+    var h = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    [].forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
+      [].forEach.call(tr.children, function (td, i) {
+        if (td.tagName === 'TD' && !td.hasAttribute('data-label')) td.setAttribute('data-label', h[i] || '');
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('table.tbl'), function (t) {
+      beri(t);
+      if (window.MutationObserver) new MutationObserver(function () { beri(t); }).observe(t, { childList: true, subtree: true });
+    });
+  });
+})();
