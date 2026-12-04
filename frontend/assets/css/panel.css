@@ -820,3 +820,14 @@ button.btn-sm {
 
 /* Angka statistik: satu warna seragam di semua dashboard */
 .stat .v { color: var(--primary) !important; }
+
+/* ---------- dialog Detail (Peminjaman / Pengembalian / Riwayat) — assets/js/detail.js ---------- */
+.detail-box { max-width: 440px; }
+.detail-list { margin: 0; }
+.detail-list > div { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.detail-list > div:last-child { border-bottom: 0; }
+.detail-list dt { flex: 0 0 150px; color: var(--muted); }
+.detail-list dd { margin: 0; flex: 1; color: var(--ink); font-weight: 600; word-break: break-word; }
+.detail-box .modal-btns { display: flex; justify-content: center; margin-top: 18px; }
+.detail-tutup { padding: 0 34px; height: 42px; border-radius: 12px; border: 0; background: var(--primary); color: #fff; font: 600 14px inherit; cursor: pointer; }
+.detail-tutup:hover { background: var(--primary-dark); }
