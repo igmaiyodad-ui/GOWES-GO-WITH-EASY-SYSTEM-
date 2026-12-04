@@ -55,74 +55,68 @@
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Semua Peminjaman</h2>
+          <h2>Data Riwayat</h2>
           <div class="tools">
             <label class="icon-btn date" title="Filter tanggal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"
               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
               aria-hidden="true"><rect x="3.2" y="4.4" width="13.6" height="12.4" rx="2"/><path d="M3.2 8.4h13.6M7 2.8v3M13 2.8v3"/></svg><input type="date" aria-label="Filter tanggal"></label>
             <label class="tool-search"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"
               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari"></label>
+              aria-hidden="true"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari NIM / Nama" aria-label="Cari NIM atau Nama"></label>
           </div>
         </div>
         <div class="table-wrap">
           <table class="tbl">
             <thead>
               <tr>
-                <th>Tanggal</th>
-                <th>Jam</th>
                 <th>Nomor Identitas</th>
+                <th>Nama</th>
                 <th>Unit</th>
-                <th>Durasi</th>
-                <th>Kembali</th>
-                <th>Status</th>
+                <th>Waktu Mulai</th>
+                <th>Waktu Kembali</th>
+                <th>Info</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>02 Okt 2026</td>
-                <td>12.40</td>
                 <td>2441070891111</td>
+                <td>Reffi Dwino Igmaiyoda</td>
                 <td>GB-03</td>
-                <td>2 jam</td>
-                <td>14.48 WIB</td>
-                <td><span class="chip chip-ok">Tepat waktu</span></td>
+                <td>02 Okt 2026 - 12.40</td>
+                <td>02 Okt 2026 - 2 jam 14.48 WIB</td>
+                <td><a class="btn-sm" href="#" data-detail="riwayat" data-nim="2441070891111" data-nama="Reffi Dwino Igmaiyoda" data-telp="081234567891" data-jurusan="Teknologi Informasi" data-shelter="Shelter 1" data-unit="GB-03" data-mulai="02 Okt 2026 12.40" data-kembali="02 Okt 2026 14.48" data-durasi="2 jam" data-status="Tepat waktu" data-sanksi="-" data-kondisi="Baik">Detail</a></td>
               </tr>
               <tr>
-                <td>02 Okt 2026</td>
-                <td>13.00</td>
                 <td>244107060014</td>
+                <td>Lilis Putri</td>
                 <td>GB-07</td>
-                <td>2 jam</td>
+                <td>02 Okt 2026 - 13.00</td>
                 <td>Belum kembali</td>
-                <td><span class="chip chip-warn">Mendekati batas</span></td>
+                <td><a class="btn-sm" href="#" data-detail="riwayat" data-nim="244107060014" data-nama="Lilis Putri" data-telp="081234567014" data-jurusan="Teknik Elektro" data-shelter="Shelter 1" data-unit="GB-07" data-mulai="02 Okt 2026 13.00" data-kembali="-" data-durasi="2 jam" data-status="Mendekati batas" data-sanksi="-" data-kondisi="Baik">Detail</a></td>
               </tr>
               <tr>
-                <td>28 Sep 2026</td>
-                <td>09.20</td>
                 <td>244107060001</td>
+                <td>Raissa Tri</td>
                 <td>GB-07</td>
-                <td>1 jam</td>
-                <td>10.20 WIB</td>
-                <td><span class="chip chip-ok">Tepat waktu</span></td>
+                <td>28 Sep 2026 - 09.20</td>
+                <td>28 Sep 2026 - 1 jam 10.20 WIB</td>
+                <td><a class="btn-sm" href="#" data-detail="riwayat" data-nim="244107060001" data-nama="Raissa Tri" data-telp="081234567001" data-jurusan="Teknologi Informasi" data-shelter="Shelter 1" data-unit="GB-07" data-mulai="28 Sep 2026 09.20" data-kembali="28 Sep 2026 10.20" data-durasi="1 jam" data-status="Tepat waktu" data-sanksi="-" data-kondisi="Baik">Detail</a></td>
               </tr>
               <tr>
-                <td>22 Sep 2026</td>
-                <td>11.00</td>
                 <td>244107060022</td>
+                <td>Domino Saputra</td>
                 <td>GB-02</td>
-                <td>3 jam</td>
-                <td>14.10 WIB</td>
-                <td><span class="chip chip-bad">Terlambat</span></td>
+                <td>22 Sep 2026 - 11.00</td>
+                <td>22 Sep 2026 - 3 jam 14.10 WIB</td>
+                <td><a class="btn-sm" href="#" data-detail="riwayat" data-nim="244107060022" data-nama="Domino Saputra" data-telp="081234567022" data-jurusan="Teknik Mesin" data-shelter="Shelter 2" data-unit="GB-02" data-mulai="22 Sep 2026 11.00" data-kembali="22 Sep 2026 14.10" data-durasi="3 jam" data-status="Terlambat" data-sanksi="Suspen 3 hari" data-kondisi="Perlu perawatan">Detail</a></td>
               </tr>
               <tr>
-                <td>21 Sep 2026</td>
-                <td>08.30</td>
                 <td>244107060031</td>
+                <td>Nanda syeila</td>
                 <td>GB-05</td>
-                <td>1 jam</td>
-                <td>09.40 WIB</td>
-                <td><span class="chip chip-ok">Tepat waktu</span></td>
+                <td>21 Sep 2026 - 08.30</td>
+                <td>21 Sep 2026 - 1 jam 09.40 WIB</td>
+                <td><a class="btn-sm" href="#" data-detail="riwayat" data-nim="244107060031" data-nama="Nanda syeila" data-telp="081234567031" data-jurusan="Administrasi Niaga" data-shelter="Shelter 2" data-unit="GB-05" data-mulai="21 Sep 2026 08.30" data-kembali="21 Sep 2026 09.40" data-durasi="1 jam" data-status="Tepat waktu" data-sanksi="-" data-kondisi="Baik">Detail</a></td>
               </tr>
             </tbody>
           </table>
@@ -134,6 +128,7 @@
 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/tabel.js"></script>
+  <script src="../assets/js/detail.js"></script>
   <script src="../assets/js/modal.js"></script>
 
   <div class="modal-overlay" id="logoutModal">

@@ -47,8 +47,8 @@
     <main class="main">
       <header class="topbar-a">
         <div>
-          <h1>Peminjaman</h1>
-          <p>Verifikasi bukti digital dan konfirmasi pengembalian</p>
+          <h1>Data Peminjaman</h1>
+          <p>Verifikasi bukti digital peminjaman</p>
         </div>
         <span class="pill">Admin - RT POLINEMA</span>
       </header>
@@ -56,51 +56,55 @@
       <section class="panel">
         <div class="search-row">
           <h2>Verifikasi Bukti</h2>
-          <input class="inp" id="cari" type="search" placeholder="Cari Nomor Identitas atau ID Go-bike" aria-label="Cari Nomor Identitas atau ID Go-bike">
+          <input class="inp" id="cari" type="search" placeholder="Cari NIM / Nama" aria-label="Cari NIM atau Nama">
           <a class="btn-sm solid" href="#">Cari</a>
         </div>
       </section>
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Peminjaman Aktif</h2>
+          <h2>Peminjaman</h2>
         </div>
         <div class="table-wrap">
           <table class="tbl">
             <thead>
               <tr>
-                <th>Nomor Identitas</th>
+                <th>Nama</th>
                 <th>Unit</th>
-                <th>Mulai</th>
-                <th>Batas</th>
-                <th>Sisa waktu</th>
+                <th>Waktu Peminjaman</th>
+                <th>Tanggal Peminjaman</th>
+                <th>Sisa Waktu</th>
                 <th>Status</th>
+                <th>Info</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>244107060001</td>
+                <td>Yaya Putri</td>
                 <td>GB-03</td>
                 <td>13.00</td>
-                <td>15.00</td>
+                <td>2 Desember 2026</td>
                 <td>01:42:18</td>
                 <td><span class="chip chip-ok">Aktif</span></td>
+                <td><a class="btn-sm" href="#" data-detail="peminjaman" data-nim="254107060077" data-nama="Yaya Putri" data-telp="089273887" data-jurusan="Teknologi Informasi" data-shelter="Shelter 1" data-unit="GB-03" data-mulai="02/12/2026 13.00" data-batas="02/12/2026 14.00" data-durasi="1 Jam" data-status="Tepat waktu">Detail</a></td>
               </tr>
               <tr>
-                <td>244107060014</td>
+                <td>Lilis Pratama</td>
                 <td>GB-07</td>
                 <td>12.30</td>
-                <td>14.30</td>
+                <td>2 Desember 2026</td>
                 <td>00:42:18</td>
                 <td><span class="chip chip-warn">Mendekati batas</span></td>
+                <td><a class="btn-sm" href="#" data-detail="peminjaman" data-nim="244107060014" data-nama="Lilis Pratama" data-telp="081234567014" data-jurusan="Teknik Elektro" data-shelter="Shelter 1" data-unit="GB-07" data-mulai="02/12/2026 12.30" data-batas="02/12/2026 14.30" data-durasi="2 Jam" data-status="Mendekati batas">Detail</a></td>
               </tr>
               <tr>
-                <td>244107060022</td>
+                <td>Angelina Berry</td>
                 <td>GB-02</td>
                 <td>10.30</td>
-                <td>13.30</td>
+                <td>2 Desember 2026</td>
                 <td>Lewat 1:12:00</td>
                 <td><span class="chip chip-bad">Terlambat</span></td>
+                <td><a class="btn-sm" href="#" data-detail="peminjaman" data-nim="244107060022" data-nama="Angelina Berry" data-telp="081234567022" data-jurusan="Teknik Sipil" data-shelter="Shelter 2" data-unit="GB-02" data-mulai="02/12/2026 10.30" data-batas="02/12/2026 13.30" data-durasi="3 Jam" data-status="Terlambat">Detail</a></td>
               </tr>
             </tbody>
           </table>
@@ -112,6 +116,7 @@
 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/tabel.js"></script>
+  <script src="../assets/js/detail.js"></script>
   <script src="../assets/js/modal.js"></script>
 
   <div class="modal-overlay" id="logoutModal">
