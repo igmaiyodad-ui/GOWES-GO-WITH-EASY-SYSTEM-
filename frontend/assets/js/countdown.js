@@ -1,10 +1,10 @@
 /* GOWES — HITUNG MUNDUR (mahasiswa/peminjaman.html, kembali.html, waktu_habis.html).
-   Dengan durasi 2 jam tampil 01:42:18 seperti di desain, lalu berjalan mundur. */
+   Menghitung mundur dari jam sebenarnya (WIB) sampai batas pengembalian (mulai + durasi, maksimal 15.30). */
 document.addEventListener('DOMContentLoaded', function () {
   var G = window.GOWES;
   var cd = document.getElementById('countdown');
   if (!cd) return;
-  var sisa = (G.batasMenit(G.getDurasi()) - 13 * 60) * 60 - 1062;
+  var sisa = G.batasMenit(G.getDurasi()) * 60 - G.sekarang().detik;   // hitung mundur sungguhan sampai batas (maks 15.30)
   function tampil() {
     var s = Math.max(sisa, 0);
     cd.textContent = G.pad(Math.floor(s / 3600)) + ':' + G.pad(Math.floor((s % 3600) / 60)) + ':' + G.pad(s % 60);

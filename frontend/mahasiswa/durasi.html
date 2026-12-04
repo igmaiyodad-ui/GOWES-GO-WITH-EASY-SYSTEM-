@@ -52,7 +52,7 @@
         <span class="d">Pilih Durasi</span>
       </h1>
 
-      <p class="lead">Maksimal 3 jam dan tidak melewati pukul 15.30 WIB.</p>
+      <p class="lead">Maksimal 3 jam dan tidak melewati pukul 15.30 WIB. Jika sisa waktu kurang dari durasi pilihanmu, waktu pinjam berakhir pukul 15.30.</p>
 
       <div class="durations" id="pilih-durasi" role="group" aria-label="Durasi peminjaman">
         <button type="button" class="dur" data-durasi="1">1 jam</button>
@@ -60,16 +60,19 @@
         <button type="button" class="dur" data-durasi="3">3 jam</button>
       </div>
 
+      <p class="note-pendek" data-fill="catatan" hidden></p>
+      <p class="note-pendek tutup" data-fill="info-tutup" hidden></p>
+
       <section class="card">
         <div class="rows">
           <div class="row"><span class="k">ID Go-bike</span><span class="v">GB-03</span></div>
           <div class="row"><span class="k">Shelter</span><span class="v">Shelter 1</span></div>
-          <div class="row"><span class="k">Waktu mulai</span><span class="v">13.00 WIB</span></div>
+          <div class="row"><span class="k">Waktu mulai</span><span class="v" data-fill="mulai">13.00 WIB</span></div>
           <div class="row"><span class="k">Batas pengembalian</span><span class="v" id="batas">15.00 WIB</span></div>
         </div>
       </section>
 
-      <a class="btn btn-primary" href="konfirmasi.html">
+      <a class="btn btn-primary" href="konfirmasi.html" data-butuh-jam>
         <span class="m">Konfirmasi</span>
         <span class="d">Lanjut konfirmasi</span>
       </a>
