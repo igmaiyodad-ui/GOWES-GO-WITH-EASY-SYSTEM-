@@ -900,3 +900,7 @@ button.btn-sm {
 .btn-sm.is-disabled, .btn-sm:disabled, .btn-sm[aria-disabled="true"] { background: #e6e6ee; color: #9a9aae; border-color: transparent; box-shadow: none; cursor: not-allowed; }
 .btn-sm.ktm { cursor: pointer; }
 td .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Tombol Hapus (merah) pada dialog konfirmasi */
+.modal-ok.danger { background: var(--red); border-color: var(--red); }
+.modal-ok.danger:hover { filter: brightness(.92); }

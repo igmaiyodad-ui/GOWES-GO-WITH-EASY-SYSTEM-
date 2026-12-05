@@ -8,3 +8,14 @@
 .modal-btns { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
 .modal-btns .modal-cancel { padding: 0 34px; height: 42px; border-radius: 12px; border: 1px solid var(--tint); background: #fff; color: var(--primary); font: 600 14px inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(58,50,165,.15); }
 .modal-btns .modal-ok { width: auto; padding: 0 26px; margin: 0; }
+
+/* Manajemen Pengguna (sesuai Figma): kolom Status sejajar, ikon Aksi rata kanan di semua tabel,
+   kolom pencarian berbingkai */
+#panel-petugas .tool-search, #panel-admin .tool-search, #panel-peminjam .tool-search { background: #fff; border: 1px solid var(--primary); }
+@media (min-width: 641px) {
+  #panel-petugas .tbl, #panel-admin .tbl, #panel-peminjam .tbl { table-layout: fixed; width: 100%; }
+  #panel-petugas .tbl th:nth-last-child(2), #panel-admin .tbl th:nth-last-child(2), #panel-peminjam .tbl th:nth-last-child(2) { width: 130px; }
+  #panel-petugas .tbl th:last-child, #panel-admin .tbl th:last-child, #panel-peminjam .tbl th:last-child { width: 110px; text-align: right; }
+  #panel-petugas .tbl td:last-child .actions, #panel-admin .tbl td:last-child .actions, #panel-peminjam .tbl td:last-child .actions { justify-content: flex-end; }
+  #panel-petugas .tbl td, #panel-admin .tbl td, #panel-peminjam .tbl td { overflow-wrap: anywhere; }
+}
