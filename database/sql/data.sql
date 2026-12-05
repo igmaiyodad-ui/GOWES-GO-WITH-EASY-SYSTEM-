@@ -49,18 +49,18 @@ insert into peminjam (no_identitas, nama, password, no_telp, jurusan) values
 UPDATE peminjam set id_superadmin = 1;
 
 -- sepeda
-INSERT INTO sepeda (id_shelter, id_admin, status_ketersediaan) VALUES
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Tersedia'),
-(1, 1, 'Perawatan'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia'),
-(2, 1, 'Tersedia');
+INSERT INTO sepeda (id_shelter, id_admin, kode_qr, status_ketersediaan) VALUES
+(1, 1, 'GB-01', 'Tersedia'),
+(1, 1, 'GB-02', 'Tersedia'),
+(1, 1, 'GB-03', 'Tersedia'),
+(1, 1, 'GB-04', 'Tersedia'),
+(1, 1, 'GB-05', 'Tersedia'),
+(1, 1, 'GB-06', 'Tersedia'),
+(1, 1, 'GB-07', 'Tersedia'),
+(1, 1, 'GB-08', 'Perawatan'),
+(2, 1, 'GB-09', 'Tersedia'),
+(2, 1, 'GB-10', 'Tersedia'),
+(2, 1, 'GB-11', 'Tersedia'),
+(2, 1, 'GB-12', 'Tersedia'),
+(2, 1, 'GB-13', 'Tersedia'),
+(2, 1, 'GB-14', 'Tersedia');
