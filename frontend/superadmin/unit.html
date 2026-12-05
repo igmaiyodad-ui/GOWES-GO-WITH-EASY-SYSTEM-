@@ -56,6 +56,10 @@
       <section class="panel">
         <div class="panel-head">
           <h2>Daftar Unit</h2>
+          <div class="tools">
+            <button type="button" class="btn-sm solid" data-open="m-tambah-unit">+ Tambah unit</button>
+            <button type="button" class="btn-sm" data-lihat-qr>Lihat QR</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="tbl">
@@ -123,6 +127,36 @@
         </div>
       </section>
 
+      <!-- ===== DIALOG QR CODE SEPEDA (Lihat QR) ===== -->
+      <div class="modal qr-modal" id="m-qr" role="dialog" aria-modal="true" aria-labelledby="m-qr-t">
+        <div class="modal-box wide qr-box">
+          <h2 id="m-qr-t">QR Code Sepeda</h2>
+          <p class="modal-sub">Cetak dan tempelkan pada unit yang sesuai.</p>
+          <div class="qr-grid" id="qr-grid"></div>
+          <div class="modal-btns">
+            <button type="button" class="modal-cancel" data-close>Tutup</button>
+            <button type="button" class="modal-ok" id="qr-cetak">Cetak QR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DIALOG TAMBAH UNIT ===== -->
+      <div class="modal" id="m-tambah-unit" role="dialog" aria-modal="true" aria-labelledby="m-tambah-unit-t">
+        <div class="modal-box wide">
+          <h2 id="m-tambah-unit-t">Tambah Unit Go-bike</h2>
+          <p class="modal-sub">Isi data unit Go-bike baru di bawah ini.</p>
+          <form class="modal-form" novalidate>
+            <label class="fld"><span>ID Go-bike (otomatis)</span><input type="text" name="id" readonly></label>
+            <label class="fld"><span>Shelter</span><select name="shelter"><option value="" disabled selected>-- Pilih Shelter --</option><option>Shelter 1 - Pos Satpam Gedung Direktorat AA</option><option>Shelter 2 - Pos Satpam Gedung Teknik Sipil</option></select></label>
+            <label class="fld"><span>Status awal</span><input type="text" name="status" value="Tersedia" readonly></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel">Batal</button>
+              <button type="submit" class="modal-ok">Simpan Unit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
       <!-- ===== DIALOG UBAH UNIT ===== -->
       <div class="modal" id="m-ubah" role="dialog" aria-modal="true" aria-labelledby="m-ubah-t">
         <div class="modal-box wide">
@@ -147,6 +181,7 @@
   <script src="../assets/js/tabel.js"></script>
   <script src="../assets/js/modal.js"></script>
   <script src="../assets/js/dropdown.js"></script>
+  <script src="../assets/js/qrcode.js"></script>
   <script src="../assets/js/unit.js"></script>
 
   <div class="modal-overlay" id="logoutModal">
