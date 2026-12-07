@@ -59,8 +59,8 @@
         <div class="panel-head">
           <h2>Data Petugas Go-bike</h2>
           <div class="tools">
-            <button type="button" class="btn-sm solid" data-open="m-tambah-petugas" title="Tambah Petugas" aria-label="Tambah Petugas">+ Add</button>
-            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
+            <button type="button" class="btn-sm solid" data-open="m-tambah-petugas" title="Tambah Petugas" aria-label="Tambah Petugas">+ Tambah</button>
+            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari NIM / Nama" aria-label="Cari petugas"></label>
           </div>
         </div>
         <div class="table-wrap">
@@ -70,6 +70,7 @@
                 <th>Shelter</th>
                 <th>Username</th>
                 <th>Status</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -77,11 +78,13 @@
                 <td>Shelter 1</td>
                 <td>Petugas_Shelter1</td>
                 <td><span class="chip chip-ok">Aktif</span></td>
+                <td><div class="actions"><button type="button" class="act-btn edit" title="Ubah" aria-label="Ubah"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l8.2-8.2a1.6 1.6 0 0 0-2.3-2.3L4.7 13.7 4 16z"/><path d="m12 6.5 1.5 1.5"/></svg></button><button type="button" class="act-btn del" title="Hapus" aria-label="Hapus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.7 10a1.5 1.5 0 0 0 1.5 1.4h4.6a1.5 1.5 0 0 0 1.5-1.4l.7-10M8.5 9v5M11.5 9v5"/></svg></button></div></td>
               </tr>
               <tr>
                 <td>Shelter 2</td>
                 <td>Petugas_Shelter2</td>
                 <td><span class="chip chip-ok">Aktif</span></td>
+                <td><div class="actions"><button type="button" class="act-btn edit" title="Ubah" aria-label="Ubah"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l8.2-8.2a1.6 1.6 0 0 0-2.3-2.3L4.7 13.7 4 16z"/><path d="m12 6.5 1.5 1.5"/></svg></button><button type="button" class="act-btn del" title="Hapus" aria-label="Hapus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.7 10a1.5 1.5 0 0 0 1.5 1.4h4.6a1.5 1.5 0 0 0 1.5-1.4l.7-10M8.5 9v5M11.5 9v5"/></svg></button></div></td>
               </tr>
             </tbody>
           </table>
@@ -93,8 +96,8 @@
         <div class="panel-head">
           <h2>Data Admin Go-bike</h2>
           <div class="tools">
-            <button type="button" class="btn-sm solid" data-open="m-tambah-admin" title="Tambah Admin" aria-label="Tambah Admin">+ Add</button>
-            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
+            <button type="button" class="btn-sm solid" data-open="m-tambah-admin" title="Tambah Admin" aria-label="Tambah Admin">+ Tambah</button>
+            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari NIM / Nama" aria-label="Cari admin"></label>
           </div>
         </div>
         <div class="table-wrap">
@@ -103,12 +106,14 @@
               <tr>
                 <th>Username</th>
                 <th>Status</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Admin</td>
                 <td><span class="chip chip-ok">Aktif</span></td>
+                <td><div class="actions"><button type="button" class="act-btn edit" title="Ubah" aria-label="Ubah"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3l8.2-8.2a1.6 1.6 0 0 0-2.3-2.3L4.7 13.7 4 16z"/><path d="m12 6.5 1.5 1.5"/></svg></button><button type="button" class="act-btn del" title="Hapus" aria-label="Hapus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.7 10a1.5 1.5 0 0 0 1.5 1.4h4.6a1.5 1.5 0 0 0 1.5-1.4l.7-10M8.5 9v5M11.5 9v5"/></svg></button></div></td>
               </tr>
             </tbody>
           </table>
@@ -119,8 +124,8 @@
         <div class="panel-head">
           <h2>Data Peminjam Go-bike</h2>
           <div class="tools">
-            <button type="button" class="btn-sm solid" data-open="m-tambah-peminjam">+ Add</button>
-            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari" aria-label="Cari petugas"></label>
+            <button type="button" class="btn-sm solid" data-open="m-tambah-peminjam">+ Tambah</button>
+            <label class="tool-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg><input type="search" placeholder="Cari NIM / Nama" aria-label="Cari petugas"></label>
           </div>
         </div>
         <div class="table-wrap">
@@ -189,7 +194,7 @@
         </div>
       </div>
 
-      <!-- ===== DIALOG EDIT PETUGAS (buka dengan klik baris petugas) ===== -->
+      <!-- ===== DIALOG EDIT PETUGAS (buka dengan ikon pensil di baris petugas) ===== -->
       <div class="modal" id="m-edit-petugas" role="dialog" aria-modal="true" aria-labelledby="m-edit-petugas-t">
         <div class="modal-box wide">
           <h2 id="m-edit-petugas-t">Edit Data Petugas</h2>
@@ -210,6 +215,34 @@
               <button type="submit" class="modal-ok">Simpan Perubahan</button>
             </div>
           </form>
+        </div>
+      </div>
+
+      <!-- ===== DIALOG EDIT ADMIN (ikon pensil di baris admin): Username, Password ===== -->
+      <div class="modal" id="m-edit-admin" role="dialog" aria-modal="true" aria-labelledby="m-edit-admin-t">
+        <div class="modal-box wide">
+          <h2 id="m-edit-admin-t">Edit Data Admin</h2>
+          <p class="modal-sub">Perbarui data admin di bawah ini.</p>
+          <form class="modal-form" data-edit="panel-admin" novalidate>
+            <label class="fld"><span>Nomor Identitas (username)</span><input type="text" name="nim" placeholder="Masukkan Username" required></label>
+            <label class="fld"><span>Password <small>(Kosongkan jika tidak diubah)</small></span><input type="password" name="password" autocomplete="new-password" placeholder="Masukkan Password Baru"></label>
+            <div class="modal-btns">
+              <button type="button" class="modal-cancel" data-close>Batal</button>
+              <button type="submit" class="modal-ok">Simpan Perubahan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== DIALOG HAPUS (petugas / admin) ===== -->
+      <div class="modal" id="m-hapus" role="dialog" aria-modal="true" aria-labelledby="m-hapus-t">
+        <div class="modal-box">
+          <h2 id="m-hapus-t">Hapus Data?</h2>
+          <p class="modal-sub" id="m-hapus-isi">Data akan dihapus dan tidak dapat dikembalikan.</p>
+          <div class="modal-btns">
+            <button type="button" class="modal-cancel" data-close>Batal</button>
+            <button type="button" class="modal-ok danger" id="m-hapus-ok">Hapus</button>
+          </div>
         </div>
       </div>
 

@@ -24,6 +24,31 @@ document.addEventListener('DOMContentLoaded', function () {
   function tutup(m) { m.classList.remove('open'); }
   function chip(td, teks, kelas) { td.innerHTML = '<span class="chip ' + kelas + '">' + teks + '</span>'; }
 
+  /* ---- Lihat QR: QR semua unit di tabel (isi QR = ID unit), siap dicetak ---- */
+  var mQr = document.getElementById('m-qr'), grid = document.getElementById('qr-grid');
+  function qrSvg(teks) {
+    if (!window.qrcode) return '<span class="qr-fallback">QR</span>';
+    var q = window.qrcode(0, 'M'); q.addData(teks); q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  document.addEventListener('click', function (e) {
+    if (!mQr || !e.target.closest('[data-lihat-qr]')) return;
+    grid.innerHTML = '';
+    [].forEach.call(tbody.rows, function (r) {
+      var id = r.cells[0].textContent.trim(), f = document.createElement('figure');
+      f.innerHTML = '<div class="qr-img">' + qrSvg(id) + '</div><figcaption></figcaption>';
+      f.querySelector('figcaption').textContent = id;
+      grid.appendChild(f);
+    });
+    mQr.classList.add('open');
+  });
+  var cetak = document.getElementById('qr-cetak');
+  if (cetak) cetak.addEventListener('click', function () {
+    document.body.classList.add('print-qr');
+    window.print();
+    setTimeout(function () { document.body.classList.remove('print-qr'); }, 500);
+  });
+
   if (fUbah) {
     document.addEventListener('click', function (e) {
       var b = e.target.closest('a[data-open="m-ubah"]'); if (!b) return;

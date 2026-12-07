@@ -8,3 +8,28 @@
 .modal-btns { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
 .modal-btns .modal-cancel { padding: 0 34px; height: 42px; border-radius: 12px; border: 1px solid var(--tint); background: #fff; color: var(--primary); font: 600 14px inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(58,50,165,.15); }
 .modal-btns .modal-ok { width: auto; padding: 0 26px; margin: 0; }
+
+/* Manajemen Pengguna (sesuai Figma): lebar kolom mengikuti desain (tiap tabel berbeda), ikon Aksi rata kanan,
+   kartu lebih tinggi, kotak cari kecil berbingkai tanpa ikon, ikon aksi 26px */
+#panel-petugas .tool-search, #panel-admin .tool-search, #panel-peminjam .tool-search { background: #fff; border: 1px solid var(--primary); height: 28px; width: 200px; padding: 0 12px; border-radius: 8px; }
+#panel-petugas .tool-search svg, #panel-admin .tool-search svg, #panel-peminjam .tool-search svg { display: none; }
+#panel-petugas .tool-search input, #panel-admin .tool-search input, #panel-peminjam .tool-search input { font-size: 12px; }
+#panel-petugas .act-btn, #panel-admin .act-btn, #panel-peminjam .act-btn { width: 26px; height: 26px; border-radius: 7px; }
+#panel-petugas .act-btn svg, #panel-admin .act-btn svg, #panel-peminjam .act-btn svg { width: 14px; height: 14px; }
+@media (min-width: 641px) {
+  #panel-petugas { min-height: 299px; }
+  #panel-admin, #panel-peminjam { min-height: 212px; }
+  #panel-petugas .tbl, #panel-admin .tbl, #panel-peminjam .tbl { table-layout: fixed; width: 100%; }
+  #panel-petugas .tbl th:last-child, #panel-admin .tbl th:last-child, #panel-peminjam .tbl th:last-child { text-align: right; }
+  #panel-petugas .tbl td:last-child .actions, #panel-admin .tbl td:last-child .actions, #panel-peminjam .tbl td:last-child .actions { justify-content: flex-end; }
+  #panel-petugas .tbl td, #panel-admin .tbl td, #panel-peminjam .tbl td { overflow-wrap: anywhere; }
+  /* Petugas: Shelter | Username | Status | Aksi */
+  #panel-petugas .tbl th:nth-child(1) { width: 17%; } #panel-petugas .tbl th:nth-child(2) { width: 22.7%; }
+  #panel-petugas .tbl th:nth-child(3) { width: 48.3%; } #panel-petugas .tbl th:nth-child(4) { width: 12%; }
+  /* Admin: Username | Status | Aksi */
+  #panel-admin .tbl th:nth-child(1) { width: 16.2%; } #panel-admin .tbl th:nth-child(2) { width: 71.8%; } #panel-admin .tbl th:nth-child(3) { width: 12%; }
+  /* Peminjam: Nama | Nomor Identitas | No. Telp | Jurusan | Status | Aksi */
+  #panel-peminjam .tbl th:nth-child(1) { width: 18.9%; } #panel-peminjam .tbl th:nth-child(2) { width: 21.2%; }
+  #panel-peminjam .tbl th:nth-child(3) { width: 17.4%; } #panel-peminjam .tbl th:nth-child(4) { width: 18.9%; }
+  #panel-peminjam .tbl th:nth-child(5) { width: 12.8%; } #panel-peminjam .tbl th:nth-child(6) { width: 10.8%; }
+}
