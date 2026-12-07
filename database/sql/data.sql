@@ -9,9 +9,9 @@ insert into admin(id_superadmin, username, password) values
 (1, 'ADM01', 'admingowes1');
 
 -- shelter
-insert into shelter(id_superadmin, nama_shelter, lokasi) values
-(1, 'Shelter 1', 'Pos Satpam Gedung Direktorat AA'),
-(1, 'Shelter 2', 'Pos Satpam Gedung Teknik Sipil');
+insert into shelter(nama_shelter, lokasi) values
+('Shelter 1', 'Pos Satpam Gedung Direktorat AA'),
+('Shelter 2', 'Pos Satpam Gedung Teknik Sipil');
 -- petugas 
 insert into petugas(id_superadmin, id_shelter, username, password) values
 (1, 1, 'PTG01', 'shelter1'),
