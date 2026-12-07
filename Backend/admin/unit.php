@@ -174,6 +174,23 @@ try {
     $units = $pdo->query($sql)->fetchAll();
     $shelters = $pdo->query("SELECT id_shelter, nama_shelter, lokasi FROM shelter ORDER BY id_shelter")->fetchAll();
     $kodeBaru = kodeBerikutnya($pdo);
+
+    // Filter dari dashboard: ?status=Tersedia  dan/atau  ?shelter=ID
+    $f_status = $_GET['status'] ?? '';
+    if (!in_array($f_status, ['Tersedia', 'Dipinjam', 'Perawatan'], true)) $f_status = '';
+    $f_shelter = (int) ($_GET['shelter'] ?? 0);
+    $f_label = [];
+    $units_tampil = $units;
+    if ($f_shelter > 0) {
+        $units_tampil = array_values(array_filter($units_tampil, fn($x) => (int) $x['id_shelter'] === $f_shelter));
+        foreach ($shelters as $shl) {
+            if ((int) $shl['id_shelter'] === $f_shelter) $f_label[] = $shl['nama_shelter'];
+        }
+    }
+    if ($f_status !== '') {
+        $units_tampil = array_values(array_filter($units_tampil, fn($x) => $x['status_tampil'] === $f_status));
+        $f_label[] = 'Status ' . $f_status;
+    }
 } catch (PDOException $e) {
     die("Error mengambil data unit: " . $e->getMessage());
 }
@@ -203,6 +220,25 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
     <link rel="stylesheet" href="../assets/css/cetak_qr.css">
     <!-- TAMBAHAN LINK CSS CUSTOM -->
     <link rel="stylesheet" href="../assets/css/custom.css">
+
+    <!-- Ukuran kotak QR (dibuat lokal di browser, tanpa API eksternal) -->
+    <style>
+        .qr-img {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-img img,
+        .qr-img canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+    </style>
 </head>
 
 <body class="admin" data-peran="admin" data-open-qr="<?= $added !== '' ? '1' : '0' ?>">
@@ -262,6 +298,13 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
                 </div>
             <?php endif; ?>
 
+            <?php if ($f_label): ?>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; padding:12px 16px; border-radius:14px; background:#fff;">
+                    <span style="color: var(--muted);">Menampilkan: <b style="color: var(--primary);"><?= htmlspecialchars(implode(' · ', $f_label)) ?></b> (<?= count($units_tampil) ?> unit)</span>
+                    <a href="unit.php" class="btn-sm" style="text-decoration:none;">Tampilkan semua</a>
+                </div>
+            <?php endif; ?>
+
             <section class="panel">
                 <div class="panel-head">
                     <h2 style="margin: 0;">Daftar Unit</h2>
@@ -284,8 +327,8 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (count($units) > 0): ?>
-                                <?php foreach ($units as $row): ?>
+                            <?php if (count($units_tampil) > 0): ?>
+                                <?php foreach ($units_tampil as $row): ?>
                                     <?php
                                     $status_now = $row['status_tampil'];
                                     $status_class = ($status_now === 'Dipinjam') ? 'chip-info' : (($status_now === 'Perawatan') ? 'chip-warn' : 'chip-ok');
@@ -309,7 +352,7 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
                                         <td><span class="chip <?= $kondisi_class ?>"><?= $kondisi_text ?></span></td>
                                         <td>
                                             <button type="button" class="btn-sm" style="cursor: pointer; border: none;"
-                                                onclick="openUbahModal(this)" 
+                                                onclick="openUbahModal(this)"
                                                 data-id="<?= (int) $row['id_sepeda'] ?>"
                                                 data-kode="<?= htmlspecialchars($row['kode_qr']) ?>"
                                                 data-shelter="<?= (int) $row['id_shelter'] ?>"
@@ -432,7 +475,10 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
                     $qrData = $baseUrl . '/mahasiswa/hasil_scan.php?qr=' . urlencode($row['kode_qr']);
                     ?>
                     <div class="qr-card <?= $row['kode_qr'] === $added ? 'qr-card-new' : '' ?>">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=<?= urlencode($qrData) ?>" alt="QR <?= htmlspecialchars($row['kode_qr']) ?>">
+                        <!-- QR dibuat lokal oleh JavaScript (lihat script di bawah) -->
+                        <div class="qr-img"
+                            data-qr="<?= htmlspecialchars($qrData, ENT_QUOTES) ?>"
+                            aria-label="QR <?= htmlspecialchars($row['kode_qr']) ?>"></div>
                         <div class="qr-title"><?= htmlspecialchars($row['kode_qr']) ?></div>
                         <div class="qr-sub"><?= htmlspecialchars($row['nama_shelter']) ?></div>
                     </div>
@@ -465,9 +511,29 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname(dirname($_SER
         </div>
     </div>
 
+    <!-- Library QR (dibuat di browser, bukan lewat API eksternal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Buat semua QR sekali saat halaman dimuat, sebelum modal dibuka / dicetak
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.qr-img[data-qr]').forEach(function (el) {
+                if (el.dataset.done) return;
+                new QRCode(el, {
+                    text: el.dataset.qr,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#000000',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+                el.dataset.done = '1';
+            });
+        });
+    </script>
+
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/logout-modal.js"></script>
     <script src="../assets/js/cetak_qr.js"></script>
 </body>
 
-</html> 
+</html>
