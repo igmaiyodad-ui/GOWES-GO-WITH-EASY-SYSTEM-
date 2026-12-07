@@ -126,10 +126,6 @@ BEFORE INSERT ON peminjaman
 FOR EACH ROW
 EXECUTE FUNCTION hitung_batas_kembali();
 
-INSERT INTO peminjaman (id_sepeda, id_peminjam, waktu_mulai, durasi_pinjam)
-VALUES ($1, $2, $3, $4)
-RETURNING id_peminjaman, batas_kembali;
-
 -- trigger status keterlambatan
 CREATE OR REPLACE FUNCTION update_status_keterlambatan()
 RETURNS TRIGGER AS $$
@@ -149,6 +145,23 @@ CREATE TRIGGER trg_status_keterlambatan
 BEFORE UPDATE ON peminjaman
 FOR EACH ROW
 EXECUTE FUNCTION update_status_keterlambatan();
+-- trigger kode sepeda (GB-01, GB-02, dst)
+CREATE OR REPLACE FUNCTION buat_kode_sepeda()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.id_sepeda < 10 THEN
+        NEW.kode_qr := 'GB-0' || NEW.id_sepeda;
+    ELSE
+        NEW.kode_qr := 'GB-' || NEW.id_sepeda;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_kode_sepeda
+BEFORE INSERT ON sepeda
+FOR EACH ROW
+EXECUTE FUNCTION buat_kode_sepeda();
 
 -- function untuk membuat password hash
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
