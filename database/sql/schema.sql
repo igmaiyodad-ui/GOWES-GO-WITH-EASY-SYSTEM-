@@ -14,7 +14,8 @@ CREATE TABLE admin (
 	id_superadmin INT NOT NULL,
 	username VARCHAR(50) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
-	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif'
+		CHECK (status_aktif IN ('Aktif', 'Nonaktif')),
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin)
 );
@@ -33,7 +34,8 @@ CREATE TABLE petugas (
 	id_shelter INT NOT NULL,
 	username VARCHAR(30) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
-	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif'
+		CHECK (status_aktif IN ('Aktif', 'Nonaktif')),
 
 	FOREIGN KEY (id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter)
@@ -45,7 +47,8 @@ CREATE TABLE sepeda (
 	id_shelter INT NOT NULL,
 	id_admin INT NOT NULL,
 	kode_qr VARCHAR(100) NOT NULL UNIQUE,
-	status_ketersediaan VARCHAR(20) NOT NULL DEFAULT 'Tersedia',
+	status_ketersediaan VARCHAR(20) NOT NULL DEFAULT 'Tersedia'
+		CHECK (status_ketersediaan IN ('Tersedia', 'Dipinjam', 'Perawatan')),,
 
 	FOREIGN KEY (id_shelter) REFERENCES shelter(id_shelter),
 	FOREIGN KEY (id_admin) REFERENCES admin(id_admin)
@@ -60,8 +63,11 @@ CREATE TABLE peminjam (
 	nama VARCHAR(50) NOT NULL,
 	password VARCHAR(255) NOT NULL,
 	no_telp VARCHAR(15) NOT NULL UNIQUE,
-	jurusan VARCHAR(50) NOT NULL,
-	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif',
+	jurusan VARCHAR(50) NOT NULL
+		CHECK (jurusan IN ('Teknologi Informasi', 'Teknik Elektro', 'Teknik Mesin',
+	                   'Teknik Sipil', 'Akuntansi', 'Administrasi Niaga', 'Teknik Kimia')),
+	status_aktif VARCHAR(20) NOT NULL DEFAULT 'Aktif'
+		CHECK (status_aktif IN ('Aktif', 'Nonaktif')),
 
 	FOREIGN KEY(id_superadmin) REFERENCES superadmin(id_superadmin),
 	FOREIGN KEY(id_admin) REFERENCES admin(id_admin)
@@ -78,7 +84,8 @@ CREATE TABLE peminjaman (
 	durasi_pinjam INT NOT NULL,
 	waktu_kembali TIMESTAMP,
 	batas_kembali TIMESTAMP NOT NULL,
-	status_keterlambatan VARCHAR(20) NOT NULL DEFAULT 'Tepat Waktu',
+	status_keterlambatan VARCHAR(20) NOT NULL DEFAULT 'Tepat Waktu'
+		CHECK (status_keterlambatan IN ('Tepat Waktu', 'Terlambat')),
 	status_peminjaman VARCHAR(20) NOT NULL DEFAULT 'Menunggu',
 
 	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam),
@@ -91,10 +98,10 @@ CREATE TABLE peminjaman (
 CREATE TABLE laporan_kondisi (
 	id_laporankondisi SERIAL PRIMARY KEY,
 	id_peminjaman INT UNIQUE NOT NULL,
-	nilai_ban INT NOT NULL,
-	nilai_rem INT NOT NULL,
-	nilai_rantai INT NOT NULL,
-	nilai_rangka_bodi INT NOT NULL,
+	nilai_ban INT NOT NULL CHECK (nilai_ban BETWEEN 1 AND 5),
+	nilai_rem INT NOT NULL CHECK (nilai_rem BETWEEN 1 AND 5),
+	nilai_rantai INT NOT NULL CHECK (nilai_rantai BETWEEN 1 AND 5),
+	nilai_rangka_bodi INT NOT NULL CHECK (nilai_rangka_bodi BETWEEN 1 AND 5),
 	keterangan VARCHAR(255),
 	tgl_lapor DATE NOT NULL,
 
