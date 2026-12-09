@@ -107,7 +107,7 @@ CREATE TABLE sanksi (
 	id_peminjam INT NOT NULL,
 	jenis_tanggungan VARCHAR(50) NOT NULL,
 	tgl_mulai DATE NOT NULL,
-	tgl_selesai DATE NOT NULL,
+	tgl_selesai DATE,
 
 	FOREIGN KEY (id_peminjam) REFERENCES peminjam(id_peminjam)
 );
