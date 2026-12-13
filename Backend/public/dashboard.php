@@ -75,7 +75,7 @@ try {
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/mahasiswa.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
-  <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
 </head>
 
 <body class="user ">
@@ -106,14 +106,6 @@ try {
             <path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13M6.5 10h7" />
           </svg>
         </span>Scan QR</a>
-        
-      <a class="navitem" href="<?= $href_profil ?>" <?= $disabled_style ?> <?= $disabled_title ?>>
-        <span class="ico">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="10" cy="6.6" r="3.2" />
-            <path d="M3.8 17c.9-3.1 3.2-4.6 6.2-4.6s5.3 1.5 6.2 4.6" />
-          </svg>
-        </span>Profil</a>
     </nav>
     
     <?php if ($is_logged_in): ?>
@@ -143,7 +135,7 @@ try {
         <div class="dash-left">
           <section class="hero">
             <h2>Go-bike Kampus POLINEMA</h2>
-            <p>Sepeda listrik untuk mobilitas mahasiswa di area kampus. Pinjam mandiri lewat QR Code, tanpa titip KTM.</p>
+            <p>Sepeda untuk mobilitas mahasiswa di area kampus. Tinggal scan QR Code dan titipkan KTM/kartu identitas fisikmu di pos petugas!</p>
             <a class="btn btn-white" href="<?= $href_scan ?>" <?= $disabled_style ?>>
               <span class="m">Scan QR sekarang</span>
               <span class="d">Scan QR Sekarang!</span>
@@ -247,5 +239,6 @@ try {
 
   <script src="../assets/js/loader.js"></script>
   <script src="../assets/js/footer.js"></script>
+
 </body>
 </html>

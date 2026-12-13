@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([
                 ':id_super' => $id_superadmin,
                 ':id_shelter' => $_POST['shelter'],
-                ':username' => trim($_POST['nim']),
+                ':username' => trim($_POST['username']), // Ubah ke username
                 ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT)
             ]);
             $pesan = "<div class='alert-success'>Petugas berhasil ditambahkan!</div>";
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':id_super' => $id_superadmin,
-                ':username' => trim($_POST['nim']),
+                ':username' => trim($_POST['username']), // Ubah ke username
                 ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT)
             ]);
             $pesan = "<div class='alert-success'>Admin berhasil ditambahkan!</div>";
@@ -57,43 +57,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pesan = "<div class='alert-success'>Peminjam berhasil ditambahkan!</div>";
         }
 
-        // --- EDIT DATA ---
+        // --- EDIT DATA (Termasuk Update Status) ---
         elseif ($action === 'edit_petugas') {
             $id_petugas = $_POST['id_petugas'];
+            $status = $_POST['status_aktif'];
+            
             if (!empty($_POST['password'])) {
-                $sql = "UPDATE petugas SET id_shelter = :shelter, username = :username, password = :password WHERE id_petugas = :id";
+                $sql = "UPDATE petugas SET id_shelter = :shelter, username = :username, status_aktif = :status, password = :password WHERE id_petugas = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':shelter' => $_POST['shelter'], ':username' => trim($_POST['nim']), ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_petugas]);
+                $stmt->execute([':shelter' => $_POST['shelter'], ':username' => trim($_POST['username']), ':status' => $status, ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_petugas]);
             } else {
-                $sql = "UPDATE petugas SET id_shelter = :shelter, username = :username WHERE id_petugas = :id";
+                $sql = "UPDATE petugas SET id_shelter = :shelter, username = :username, status_aktif = :status WHERE id_petugas = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':shelter' => $_POST['shelter'], ':username' => trim($_POST['nim']), ':id' => $id_petugas]);
+                $stmt->execute([':shelter' => $_POST['shelter'], ':username' => trim($_POST['username']), ':status' => $status, ':id' => $id_petugas]);
             }
             $pesan = "<div class='alert-success'>Data Petugas berhasil diperbarui!</div>";
 
         } elseif ($action === 'edit_admin') {
             $id_admin = $_POST['id_admin'];
+            $status = $_POST['status_aktif'];
+
             if (!empty($_POST['password'])) {
-                $sql = "UPDATE admin SET username = :username, password = :password WHERE id_admin = :id";
+                $sql = "UPDATE admin SET username = :username, status_aktif = :status, password = :password WHERE id_admin = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':username' => trim($_POST['nim']), ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_admin]);
+                $stmt->execute([':username' => trim($_POST['username']), ':status' => $status, ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_admin]);
             } else {
-                $sql = "UPDATE admin SET username = :username WHERE id_admin = :id";
+                $sql = "UPDATE admin SET username = :username, status_aktif = :status WHERE id_admin = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':username' => trim($_POST['nim']), ':id' => $id_admin]);
+                $stmt->execute([':username' => trim($_POST['username']), ':status' => $status, ':id' => $id_admin]);
             }
             $pesan = "<div class='alert-success'>Data Admin berhasil diperbarui!</div>";
 
         } elseif ($action === 'edit_peminjam') {
             $id_peminjam = $_POST['id_peminjam'];
+            $status = $_POST['status_aktif'];
+
             if (!empty($_POST['password'])) {
-                $sql = "UPDATE peminjam SET no_identitas = :no_id, nama = :nama, no_telp = :telp, jurusan = :jurusan, password = :password WHERE id_peminjam = :id";
+                $sql = "UPDATE peminjam SET no_identitas = :no_id, nama = :nama, no_telp = :telp, jurusan = :jurusan, status_aktif = :status, password = :password WHERE id_peminjam = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':no_id' => trim($_POST['no_identitas']), ':nama' => trim($_POST['nama']), ':telp' => trim($_POST['no_telp']), ':jurusan' => $_POST['jurusan'], ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_peminjam]);
+                $stmt->execute([':no_id' => trim($_POST['no_identitas']), ':nama' => trim($_POST['nama']), ':telp' => trim($_POST['no_telp']), ':jurusan' => $_POST['jurusan'], ':status' => $status, ':password' => password_hash($_POST['password'], PASSWORD_DEFAULT), ':id' => $id_peminjam]);
             } else {
-                $sql = "UPDATE peminjam SET no_identitas = :no_id, nama = :nama, no_telp = :telp, jurusan = :jurusan WHERE id_peminjam = :id";
+                $sql = "UPDATE peminjam SET no_identitas = :no_id, nama = :nama, no_telp = :telp, jurusan = :jurusan, status_aktif = :status WHERE id_peminjam = :id";
                 $stmt = $pdo->prepare($sql);
-                $stmt->execute([':no_id' => trim($_POST['no_identitas']), ':nama' => trim($_POST['nama']), ':telp' => trim($_POST['no_telp']), ':jurusan' => $_POST['jurusan'], ':id' => $id_peminjam]);
+                $stmt->execute([':no_id' => trim($_POST['no_identitas']), ':nama' => trim($_POST['nama']), ':telp' => trim($_POST['no_telp']), ':jurusan' => $_POST['jurusan'], ':status' => $status, ':id' => $id_peminjam]);
             }
             $pesan = "<div class='alert-success'>Data Peminjam berhasil diperbarui!</div>";
         }
@@ -116,7 +122,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
     } catch (PDOException $e) {
-        // Tangkap error jika data tidak bisa dihapus karena terikat Foreign Key (misal: petugas sudah menangani peminjaman)
         $pesan = "<div class='alert-error'>Gagal memproses data: " . htmlspecialchars($e->getMessage()) . "</div>";
     }
 }
@@ -127,16 +132,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 try {
     $shelters = $pdo->query("SELECT id_shelter, nama_shelter, lokasi FROM shelter ORDER BY nama_shelter ASC")->fetchAll();
     
-    // Tambahkan ID di query agar bisa digunakan untuk Edit & Hapus
-    $sql_petugas = "SELECT p.id_petugas, p.id_shelter, p.username, s.nama_shelter 
+    $sql_petugas = "SELECT p.id_petugas, p.id_shelter, p.username, p.status_aktif, s.nama_shelter 
                     FROM petugas p 
                     JOIN shelter s ON p.id_shelter = s.id_shelter 
                     ORDER BY s.nama_shelter ASC";
     $petugas_list = $pdo->query($sql_petugas)->fetchAll();
 
-    $admin_list = $pdo->query("SELECT id_admin, username FROM admin ORDER BY username ASC")->fetchAll();
+    $admin_list = $pdo->query("SELECT id_admin, username, status_aktif FROM admin ORDER BY username ASC")->fetchAll();
     
-    $peminjam_list = $pdo->query("SELECT id_peminjam, no_identitas, nama, no_telp, jurusan FROM peminjam ORDER BY nama ASC")->fetchAll();
+    $peminjam_list = $pdo->query("SELECT id_peminjam, no_identitas, nama, no_telp, jurusan, status_aktif FROM peminjam ORDER BY nama ASC")->fetchAll();
 
 } catch (PDOException $e) {
     die("Error Database: " . $e->getMessage());
@@ -156,41 +160,55 @@ try {
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/panel.css">
-  <link rel="stylesheet" href="../assets/css/custom.css">
+  <link rel="stylesheet" href="../assets/css/panel.css">
+  <link rel="stylesheet" href="../assets/css/custom.css"> 
+
   <style>
-      .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      /* ==========================================
+         PERBAIKAN LAYOUT (AGAR TIDAK NUMPUK)
+         ========================================== */
+      .panel-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap; /* Agar turun ke bawah jika layar sempit */
+          gap: 16px;
+          margin-bottom: 20px;
+      }
+
+      .toolbar {
+          display: flex;
+          align-items: center;
+          gap: 12px; /* Jarak antara tombol Add dan Search */
+          flex-wrap: wrap;
+      }
+
+      /* Style khusus halaman ini (Tombol & Search) */
       .btn-aesthetic {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-          height: 36px; padding: 0 18px; border-radius: 10px;
-          font-size: 12.5px; font-weight: 700; cursor: pointer;
+          height: 38px; padding: 0 20px; border-radius: 10px;
+          font-size: 13px; font-weight: 700; cursor: pointer;
           transition: background 0.2s, box-shadow 0.2s; border: none;
           background: var(--gw-accent); color: #ffffff;
       }
       .btn-aesthetic:hover { background: var(--gw-accent-d); box-shadow: 0 4px 12px rgba(59, 47, 166, 0.25); }
-      .btn-aesthetic svg { width: 15px; height: 15px; }
+      .btn-aesthetic svg { width: 16px; height: 16px; }
 
       .search-form {
           display: flex; align-items: center; background: #fff;
           border: 1.5px solid var(--gw-accent); border-radius: 10px;
-          padding: 0 12px; height: 36px; width: 220px; max-width: 100%;
+          padding: 0 14px; height: 38px; width: 260px; max-width: 100%;
           transition: box-shadow 0.2s;
       }
       .search-form:focus-within { box-shadow: 0 0 0 3px rgba(59, 47, 166, 0.12); }
-      .search-form svg { color: var(--gw-accent); width: 16px; height: 16px; flex-shrink: 0; }
+      .search-form svg { color: var(--gw-accent); width: 18px; height: 18px; flex-shrink: 0; }
       .search-form input {
           border: none; background: transparent; outline: none; width: 100%;
-          margin-left: 8px; font-size: 13px; color: var(--gw-text);
+          margin-left: 10px; font-size: 13px; color: var(--gw-text);
       }
       .search-form input::placeholder { color: #a3a2bd; }
 
-      .table-wrap { max-height: 360px; overflow-y: auto; overflow-x: auto; }
-      .table-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
-      .table-wrap::-webkit-scrollbar-track { background: #f5f4fb; border-radius: 4px; }
-      .table-wrap::-webkit-scrollbar-thumb { background: #d5d3eb; border-radius: 4px; }
-      .tbl th { position: sticky; top: 0; background-color: #ffffff; z-index: 10; }
-
-      .action-group { display: flex; gap: 8px; align-items: center; }
+      .action-group { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
       .btn-action-icon {
           display: inline-flex; align-items: center; justify-content: center;
           width: 32px; height: 32px; border-radius: 999px; border: none;
@@ -202,31 +220,50 @@ try {
       .btn-delete { background: #fee2e2; color: #b91c1c; }
       .btn-delete:hover { background: #fecaca; color: #991b1b; }
 
+      /* ==========================================
+         STYLE MODAL (DIPERBAIKI AGAR SEPERTI KARTU)
+         ========================================== */
       .custom-overlay {
           display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-          background: rgba(15, 23, 42, 0.55); z-index: 9999;
+          background: rgba(15, 23, 42, 0.55); z-index: 99999;
           align-items: center; justify-content: center; backdrop-filter: blur(3px); padding: 16px;
+          transform: translateZ(0); /* Fix render mobile */
       }
       .custom-modal {
-          background: #fff; width: 100%; max-width: 440px; padding: 28px;
-          border-radius: 20px; box-shadow: 0 20px 40px rgba(27, 24, 80, 0.2);
+          background: #fff; 
+          width: 100%; 
+          max-width: 440px; 
+          padding: 28px;
+          border-radius: 20px; 
+          box-shadow: 0 20px 40px rgba(27, 24, 80, 0.2);
           animation: modalSlideIn 0.25s ease;
+          max-height: 90vh; 
+          overflow-y: auto;
       }
-      @keyframes modalSlideIn { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      @keyframes modalSlideIn { 
+          from { transform: translateY(16px); opacity: 0; } 
+          to { transform: translateY(0); opacity: 1; } 
+      }
       .custom-modal h2 { margin-top: 0; margin-bottom: 6px; font-size: 19px; font-weight: 800; color: var(--gw-text); }
       .custom-modal p { font-size: 13.5px; color: var(--gw-muted); margin-bottom: 20px; }
+      
       .form-group { margin-bottom: 16px; text-align: left; }
       .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gw-text); margin-bottom: 6px; }
       .form-group input, .form-group select {
           width: 100%; height: 42px; padding: 0 14px; border: 1px solid #cbd5e1;
           border-radius: 10px; font-size: 14px; color: var(--gw-text); outline: none; transition: all 0.2s;
+          background-color: #fff;
       }
       .form-group input:focus, .form-group select:focus { border-color: var(--gw-accent); box-shadow: 0 0 0 3px rgba(59, 47, 166, 0.12); }
+      
       .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
       .btn-cancel { background: #f4f3fa; color: var(--gw-text); border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
       .btn-cancel:hover { background: var(--gw-soft); }
-      .btn-submit { background: var(--gw-accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+      
+      /* Tombol Simpan Berwarna Biru/Ungu Utama */
+      .btn-submit { background: var(--gw-accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s;}
       .btn-submit:hover { background: var(--gw-accent-d); }
+      
       .btn-danger { background: #dc2626; color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
       .btn-danger:hover { background: #b91c1c; }
   </style>
@@ -288,18 +325,20 @@ try {
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
                 Add
             </button>
-            <form class="search-form" onsubmit="return false;">
+            <!-- Tambahan onsubmit untuk search -->
+            <form class="search-form" onsubmit="event.preventDefault(); searchTable('table-petugas', this.querySelector('input').value);">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg>
-                <input type="search" placeholder="Search">
+                <input type="search" placeholder="Search lalu tekan Enter">
             </form>
           </div>
         </div>
         <div class="table-wrap">
-          <table class="tbl">
+          <!-- Tambahkan ID pada tabel -->
+          <table class="tbl" id="table-petugas">
             <thead>
               <tr>
                 <th>Shelter</th>
-                <th>Nomor Identitas</th>
+                <th>Username</th>
                 <th>Status</th>
                 <th style="text-align: right;">Aksi</th>
               </tr>
@@ -310,14 +349,20 @@ try {
                       <tr>
                         <td><?= htmlspecialchars($ptg['nama_shelter']) ?></td>
                         <td><?= htmlspecialchars($ptg['username']) ?></td>
-                        <td><span class="badge-aktif">Aktif</span></td>
                         <td>
-                            <div class="action-group" style="justify-content: flex-end;">
+                            <span class="badge-<?= strtolower($ptg['status_aktif']) === 'aktif' ? 'aktif' : 'nonaktif' ?>">
+                                <?= htmlspecialchars($ptg['status_aktif']) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <!-- Ubah data-nim menjadi data-username -->
                                 <button class="btn-action-icon btn-edit" title="Edit Data" 
                                     onclick="openEditModal(this, 'modal-edit-petugas')"
                                     data-id_petugas="<?= $ptg['id_petugas'] ?>"
                                     data-shelter="<?= $ptg['id_shelter'] ?>"
-                                    data-nim="<?= htmlspecialchars($ptg['username']) ?>">
+                                    data-username="<?= htmlspecialchars($ptg['username']) ?>"
+                                    data-status_aktif="<?= htmlspecialchars($ptg['status_aktif']) ?>">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
                                 <button class="btn-action-icon btn-delete" title="Hapus Data"
@@ -345,18 +390,18 @@ try {
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
                 Add
             </button>
-            <form class="search-form" onsubmit="return false;">
+            <form class="search-form" onsubmit="event.preventDefault(); searchTable('table-admin', this.querySelector('input').value);">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg>
-                <input type="search" placeholder="Search">
+                <input type="search" placeholder="Search lalu tekan Enter">
             </form>
           </div>
         </div>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl" id="table-admin">
             <thead>
               <tr>
                 <th>Shelter</th>
-                <th>Nomor Identitas</th>
+                <th>Username</th>
                 <th>Status</th>
                 <th style="text-align: right;">Aksi</th>
               </tr>
@@ -367,13 +412,19 @@ try {
                       <tr>
                         <td style="color: #94a3b8;">-</td>
                         <td><?= htmlspecialchars($adm['username']) ?></td>
-                        <td><span class="badge-aktif">Aktif</span></td>
                         <td>
-                            <div class="action-group" style="justify-content: flex-end;">
+                            <span class="badge-<?= strtolower($adm['status_aktif']) === 'aktif' ? 'aktif' : 'nonaktif' ?>">
+                                <?= htmlspecialchars($adm['status_aktif']) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <!-- Ubah data-nim menjadi data-username -->
                                 <button class="btn-action-icon btn-edit" title="Edit Data" 
                                     onclick="openEditModal(this, 'modal-edit-admin')"
                                     data-id_admin="<?= $adm['id_admin'] ?>"
-                                    data-nim="<?= htmlspecialchars($adm['username']) ?>">
+                                    data-username="<?= htmlspecialchars($adm['username']) ?>"
+                                    data-status_aktif="<?= htmlspecialchars($adm['status_aktif']) ?>">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
                                 <button class="btn-action-icon btn-delete" title="Hapus Data"
@@ -401,14 +452,14 @@ try {
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
                 Add
             </button>
-            <form class="search-form" onsubmit="return false;">
+            <form class="search-form" onsubmit="event.preventDefault(); searchTable('table-peminjam', this.querySelector('input').value);">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="5.4"/><path d="m13.2 13.2 3.6 3.6"/></svg>
-                <input type="search" placeholder="Search">
+                <input type="search" placeholder="Search lalu tekan Enter">
             </form>
           </div>
         </div>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl" id="table-peminjam">
             <thead>
               <tr>
                 <th>Nama</th>
@@ -427,16 +478,21 @@ try {
                         <td><?= htmlspecialchars($pmj['no_identitas']) ?></td>
                         <td><?= htmlspecialchars($pmj['no_telp']) ?></td>
                         <td><?= htmlspecialchars($pmj['jurusan']) ?></td>
-                        <td><span class="badge-aktif">Aktif</span></td>
                         <td>
-                            <div class="action-group" style="justify-content: flex-end;">
+                            <span class="badge-<?= strtolower($pmj['status_aktif']) === 'aktif' ? 'aktif' : 'nonaktif' ?>">
+                                <?= htmlspecialchars($pmj['status_aktif']) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-group">
                                 <button class="btn-action-icon btn-edit" title="Edit Data" 
                                     onclick="openEditModal(this, 'modal-edit-peminjam')"
                                     data-id_peminjam="<?= $pmj['id_peminjam'] ?>"
                                     data-no_identitas="<?= htmlspecialchars($pmj['no_identitas']) ?>"
                                     data-nama="<?= htmlspecialchars($pmj['nama']) ?>"
                                     data-no_telp="<?= htmlspecialchars($pmj['no_telp']) ?>"
-                                    data-jurusan="<?= htmlspecialchars($pmj['jurusan']) ?>">
+                                    data-jurusan="<?= htmlspecialchars($pmj['jurusan']) ?>"
+                                    data-status_aktif="<?= htmlspecialchars($pmj['status_aktif']) ?>">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
                                 <button class="btn-action-icon btn-delete" title="Hapus Data"
@@ -477,8 +533,9 @@ try {
               </select>
             </div>
             <div class="form-group">
-              <label>Nomor Identitas (Username)</label>
-              <input type="text" name="nim" placeholder="Masukkan NIM / Username" required>
+              <!-- Ubah Label & Name menjadi Username -->
+              <label>Username</label>
+              <input type="text" name="username" placeholder="Masukkan Username" required>
             </div>
             <div class="form-group">
               <label>Password</label>
@@ -511,8 +568,16 @@ try {
               </select>
             </div>
             <div class="form-group">
-              <label>Nomor Identitas (Username)</label>
-              <input type="text" name="nim" id="edit-petugas-nim" required>
+              <!-- Ubah Label & Name menjadi Username -->
+              <label>Username</label>
+              <input type="text" name="username" id="edit-petugas-username" required>
+            </div>
+            <div class="form-group">
+              <label>Status Akun</label>
+              <select name="status_aktif" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Password Baru <span style="font-weight: 400; color: #94a3b8;">(Kosongkan jika tidak diubah)</span></label>
@@ -520,7 +585,7 @@ try {
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancel" onclick="closeCustomModal('modal-edit-petugas')">Batal</button>
-                <button type="submit" class="btn-submit" style="background: #d97706;">Simpan Perubahan</button>
+                <button type="submit" class="btn-submit">Simpan Perubahan</button>
             </div>
           </form>
       </div>
@@ -536,8 +601,9 @@ try {
           <form method="POST" action="">
             <input type="hidden" name="action" value="add_admin">
             <div class="form-group">
-              <label>Nomor Identitas (Username)</label>
-              <input type="text" name="nim" placeholder="Masukkan NIM / Username" required>
+              <!-- Ubah Label & Name menjadi Username -->
+              <label>Username</label>
+              <input type="text" name="username" placeholder="Masukkan Username" required>
             </div>
             <div class="form-group">
               <label>Password</label>
@@ -562,8 +628,16 @@ try {
             <input type="hidden" name="action" value="edit_admin">
             <input type="hidden" name="id_admin" id="edit-admin-id">
             <div class="form-group">
-              <label>Nomor Identitas (Username)</label>
-              <input type="text" name="nim" id="edit-admin-nim" required>
+              <!-- Ubah Label & Name menjadi Username -->
+              <label>Username</label>
+              <input type="text" name="username" id="edit-admin-username" required>
+            </div>
+            <div class="form-group">
+              <label>Status Akun</label>
+              <select name="status_aktif" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Password Baru <span style="font-weight: 400; color: #94a3b8;">(Kosongkan jika tidak diubah)</span></label>
@@ -571,7 +645,7 @@ try {
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancel" onclick="closeCustomModal('modal-edit-admin')">Batal</button>
-                <button type="submit" class="btn-submit" style="background: #d97706;">Simpan Perubahan</button>
+                <button type="submit" class="btn-submit">Simpan Perubahan</button>
             </div>
           </form>
       </div>
@@ -658,12 +732,19 @@ try {
               </select>
             </div>
             <div class="form-group">
+              <label>Status Akun</label>
+              <select name="status_aktif" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <div class="form-group">
               <label>Password Baru <span style="font-weight: 400; color: #94a3b8;">(Kosongkan jika tidak diubah)</span></label>
               <input type="password" name="password" placeholder="Masukkan Password Baru">
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancel" onclick="closeCustomModal('modal-edit-peminjam')">Batal</button>
-                <button type="submit" class="btn-submit" style="background: #d97706;">Simpan Perubahan</button>
+                <button type="submit" class="btn-submit">Simpan Perubahan</button>
             </div>
           </form>
       </div>
@@ -707,7 +788,7 @@ try {
   </div>
 
   <script>
-      // Buka Tutup Modal
+      // Buka Tutup Custom Modal
       function openCustomModal(id) {
           document.getElementById(id).style.display = 'flex';
       }
@@ -735,10 +816,61 @@ try {
           document.getElementById('delete-target-name').textContent = name;
           openCustomModal('modal-delete');
       }
-  </script>
-  
-  <script src="../assets/js/tabel.js"></script>
-  <script src="../assets/js/logout-modal.js"></script>
-</body>
 
+      // Buka Tutup Logout Modal
+      function openLogoutModal() { 
+          document.getElementById('logoutModal').classList.add('active'); 
+      }
+      function closeLogoutModal() { 
+          document.getElementById('logoutModal').classList.remove('active'); 
+      }
+
+      // ==========================================
+      // FUNGSI PENCARIAN (SEARCH) DENGAN ENTER
+      // ==========================================
+      function searchTable(tableId, query) {
+          const table = document.getElementById(tableId);
+          if (!table) return;
+
+          const rows = table.querySelectorAll('tbody tr');
+          const lowerQuery = query.toLowerCase();
+
+          rows.forEach(row => {
+              // Lewati baris "kosong" (empty state)
+              if (row.querySelector('td[colspan]')) return;
+
+              const text = row.innerText.toLowerCase();
+              if (text.includes(lowerQuery)) {
+                  row.style.display = ''; // Tampilkan jika cocok
+              } else {
+                  row.style.display = 'none'; // Sembunyikan jika tidak cocok
+              }
+          });
+      }
+
+      // ==========================================
+      // FUNGSI AUTO-HIDE NOTIFIKASI
+      // ==========================================
+      document.addEventListener("DOMContentLoaded", function() {
+          // Mencari semua elemen dengan class alert-success atau alert-error
+          const alerts = document.querySelectorAll('.alert-success, .alert-error');
+          
+          alerts.forEach(function(alert) {
+              // Set waktu 3 detik (3000 milidetik) sebelum notifikasi mulai memudar
+              setTimeout(function() {
+                  // Efek transisi halus (memudar dan sedikit naik)
+                  alert.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                  alert.style.opacity = "0";
+                  alert.style.transform = "translateY(-10px)";
+                  
+                  // Menghapus elemen dari DOM setelah animasi selesai (0.5 detik kemudian)
+                  setTimeout(function() {
+                      alert.remove(); 
+                  }, 500); 
+                  
+              }, 3000); // 3000 = 3 detik. Ubah angka ini jika ingin lebih lama/cepat.
+          });
+      });
+  </script>
+</body>
 </html>

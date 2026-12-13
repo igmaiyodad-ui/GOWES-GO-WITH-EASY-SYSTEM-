@@ -105,7 +105,8 @@ function formatTanggalIndo($dateString) {
   if (!$dateString) return '-';
   $bln = [1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des'];
   $d = new DateTime($dateString);
-  return $d->format('j') . ' ' . $bln[(int) $d->format('n') - 1] . ' ' . $d->format('Y');
+  // Array bulan mulai dari indeks 1, jadi tidak perlu dikurangi 1
+  return $d->format('d') . ' ' . $bln[(int) $d->format('n')] . ' ' . $d->format('Y');
 }
 
 // Ringkasan filter aktif (untuk judul hasil ekspor)
@@ -128,7 +129,7 @@ if (isset($_GET['export'])) {
     header("Expires: 0");
     echo "\xEF\xBB\xBF";
     $out = fopen('php://output', 'w');
-    fputcsv($out, ['No', 'Tanggal', 'Unit', 'Nomor Identitas', 'Kondisi', 'Keterangan'], ';', '"', '\\');
+    fputcsv($out, ['No', 'Tanggal', 'Unit', 'Nama', 'Kondisi', 'Keterangan'], ';', '"', '\\');
     $no = 1;
     foreach ($laporan as $row) {
       [$label, ] = labelKondisi($row['nilai_ban'], $row['nilai_rem'], $row['nilai_rantai'], $row['nilai_rangka_bodi']);
@@ -136,7 +137,7 @@ if (isset($_GET['export'])) {
         $no++,
         formatTanggalIndo($row['tgl_lapor']),
         $row['kode_qr'],
-        '="' . $row['no_identitas'] . '"',
+        $row['nama'],
         $label,
         $row['keterangan'] ?: '-',
       ], ';', '"', '\\');
@@ -152,11 +153,11 @@ if (isset($_GET['export'])) {
     echo "<h2>LAPORAN KONDISI GOWES</h2>";
     echo "<p>Dicetak pada: " . date('d/m/Y H:i') . " WIB</p>";
     if ($info_filter) echo "<p>" . htmlspecialchars(implode(' | ', $info_filter)) . "</p>";
-    echo "<table><thead><tr><th>No</th><th>Tanggal</th><th>Unit</th><th>Nomor Identitas</th><th>Kondisi</th><th>Keterangan</th></tr></thead><tbody>";
+    echo "<table><thead><tr><th>No</th><th>Tanggal</th><th>Unit</th><th>Nama</th><th>Kondisi</th><th>Keterangan</th></tr></thead><tbody>";
     $no = 1;
     foreach ($laporan as $row) {
       [$label, ] = labelKondisi($row['nilai_ban'], $row['nilai_rem'], $row['nilai_rantai'], $row['nilai_rangka_bodi']);
-      echo "<tr><td class='c'>" . $no++ . "</td><td class='c'>" . formatTanggalIndo($row['tgl_lapor']) . "</td><td class='c'>" . htmlspecialchars($row['kode_qr']) . "</td><td class='c'>" . htmlspecialchars($row['no_identitas']) . "</td><td class='c'>" . $label . "</td><td>" . htmlspecialchars($row['keterangan'] ?: '-') . "</td></tr>";
+      echo "<tr><td class='c'>" . $no++ . "</td><td class='c'>" . formatTanggalIndo($row['tgl_lapor']) . "</td><td class='c'>" . htmlspecialchars($row['kode_qr']) . "</td><td class='c'>" . htmlspecialchars($row['nama']) . "</td><td class='c'>" . $label . "</td><td>" . htmlspecialchars($row['keterangan'] ?: '-') . "</td></tr>";
     }
     if (!$laporan) echo "<tr><td colspan='6' class='c'>Tidak ada data.</td></tr>";
     echo "</tbody></table></body></html>";
@@ -172,12 +173,13 @@ if (isset($_GET['export'])) {
   echo "<h3 style='text-align:center;'>LAPORAN KONDISI GOWES</h3>";
   echo "<p style='text-align:center;'>Dicetak pada: " . date('d/m/Y H:i') . " WIB</p>";
   foreach ($info_filter as $inf) echo "<p style='text-align:center;'>Filter " . htmlspecialchars($inf) . "</p>";
-  echo "<table><thead><tr><th>No</th><th>Tanggal</th><th>Unit</th><th>Nomor Identitas</th><th>Kondisi</th><th>Keterangan</th></tr></thead><tbody>";
+  echo "<table><thead><tr><th>No</th><th>Tanggal</th><th>Unit</th><th>Nama</th><th>Kondisi</th><th>Keterangan</th></tr></thead><tbody>";
   $no = 1;
   foreach ($laporan as $row) {
     [$label, ] = labelKondisi($row['nilai_ban'], $row['nilai_rem'], $row['nilai_rantai'], $row['nilai_rangka_bodi']);
-    echo "<tr><td class='text-center'>" . $no++ . "</td><td class='text-center'>" . formatTanggalIndo($row['tgl_lapor']) . "</td><td class='text-center text-bold'>" . htmlspecialchars($row['kode_qr']) . "</td><td class='text-center text-bold'>&nbsp;" . htmlspecialchars($row['no_identitas']) . "</td><td class='text-center'>" . $label . "</td><td>" . htmlspecialchars($row['keterangan'] ?: '-') . "</td></tr>";
+    echo "<tr><td class='text-center'>" . $no++ . "</td><td class='text-center'>" . formatTanggalIndo($row['tgl_lapor']) . "</td><td class='text-center text-bold'>" . htmlspecialchars($row['kode_qr']) . "</td><td class='text-center text-bold'>" . htmlspecialchars($row['nama']) . "</td><td class='text-center'>" . $label . "</td><td>" . htmlspecialchars($row['keterangan'] ?: '-') . "</td></tr>";
   }
+  if (!$laporan) echo "<tr><td colspan='6' class='text-center'>Tidak ada data.</td></tr>";
   echo "</tbody></table></body></html>";
   exit;
 }
@@ -188,7 +190,7 @@ if (isset($_GET['export'])) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laporan kondisi · GOWES</title>
+  <title>Laporan Kondisi · GOWES</title>
   <link rel="icon" href="../img/logo.png">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -197,6 +199,126 @@ if (isset($_GET['export'])) {
   <link rel="stylesheet" href="../assets/css/panel.css">
   <link rel="stylesheet" href="../assets/css/loader.css">
   <link rel="stylesheet" href="../assets/css/custom.css">
+
+  <style>
+    /* ---------- Tabel laporan: lebar kolom terkunci & sejajar (desktop) ---------- */
+    @media (min-width: 769px) {
+      #tblLaporan {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+      }
+      #tblLaporan th,
+      #tblLaporan td {
+        padding: 14px 16px !important;
+        text-align: left !important;
+        vertical-align: middle;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #tblLaporan .c { text-align: center !important; }
+      /* Keterangan boleh turun baris supaya tidak terpotong */
+      #tblLaporan td.ket {
+        white-space: normal;
+        overflow: visible;
+        line-height: 1.45;
+        word-break: break-word;
+      }
+    }
+
+    /* ---------- Header yang bisa diurutkan: padding sama dengan sel isi ---------- */
+    #tblLaporan th.sortable { padding: 0 !important; }
+    #tblLaporan th.sortable .sort-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #tblLaporan th.c .sort-btn { justify-content: center; }
+    #tblLaporan th.sortable .sort-btn:hover { color: var(--gw-accent, #3b2fa6); }
+    #tblLaporan th.sortable .sort-btn:focus-visible {
+      outline: 2px solid var(--gw-accent, #3b2fa6);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+    #tblLaporan .sort-ico {
+      width: 14px; height: 14px; flex: 0 0 auto;
+      opacity: .55;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    #tblLaporan th[aria-sort="ascending"] .sort-ico { transform: scaleY(-1); }
+    #tblLaporan th[aria-sort="ascending"] .sort-btn,
+    #tblLaporan th[aria-sort="descending"] .sort-btn { color: var(--gw-accent, #3b2fa6); font-weight: 700; }
+    #tblLaporan th[aria-sort="ascending"] .sort-ico,
+    #tblLaporan th[aria-sort="descending"] .sort-ico { opacity: 1; }
+
+    /* Chip kondisi: teks pas di tengah pill */
+    #tblLaporan td .chip {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      height: 26px !important;
+      padding: 0 14px !important;
+      line-height: 1 !important;
+      font-size: 11.5px;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+    #tblLaporan td.unit { font-weight: 700; font-variant-numeric: tabular-nums; }
+    #tblLaporan td.tgl { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Toolbar ---------- */
+    .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tools .tool-search {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 36px; padding: 0 12px;
+      background: #fff !important;
+      border: 1.5px solid var(--gw-accent, #3b2fa6) !important;
+      border-radius: 10px;
+      color: var(--gw-accent, #3b2fa6);
+    }
+    .tools .tool-search svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .tools .tool-search input {
+      width: 190px;
+      border: none !important; outline: none;
+      background: transparent !important;
+      box-shadow: none !important;
+      font-size: 13px;
+      color: var(--gw-text, #1b1850);
+    }
+    .tools .filter-btn,
+    .tools .ekspor {
+      height: 36px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* ---------- Empty state mobile ---------- */
+    @media (max-width: 768px) {
+      .row-kosong td {
+        position: sticky !important;
+        left: 0 !important;
+        width: calc(100vw - 64px) !important;
+        max-width: 100% !important;
+        display: block !important;
+        text-align: center !important;
+        padding: 40px 20px !important;
+        white-space: normal !important;
+        border-bottom: none !important;
+        box-sizing: border-box !important;
+      }
+    }
+  </style>
 </head>
 
 <body class="admin" data-peran="admin">
@@ -220,6 +342,7 @@ if (isset($_GET['export'])) {
         <a href="sanksi.php">Sanksi</a>
         <a href="laporan.php" class="on">Laporan Kondisi</a>
         <a href="riwayat.php">Riwayat Peminjaman</a>
+        <a href="manajemen-pengguna.php">Manajemen Pengguna</a>
       </nav>
       <a class="menu-logout" href="javascript:void(0);" onclick="openLogoutModal()">Keluar</a>
     </aside>
@@ -235,7 +358,7 @@ if (isset($_GET['export'])) {
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Laporan Terbaru</h2>
+          <h2>Laporan Kondisi Go-bike</h2>
           <div class="tools">
             <!-- display:contents: isi form ikut tata letak .tools -->
             <form method="GET" action="" id="filterForm" style="display: contents;">
@@ -252,7 +375,7 @@ if (isset($_GET['export'])) {
                   <circle cx="9" cy="9" r="5.5" />
                   <path d="m13.2 13.2 3.6 3.6" />
                 </svg>
-                <input id="cari" name="search" type="search" placeholder="Cari NIM / Nama / Unit"
+                <input id="cari" name="search" type="search" placeholder="Cari NIM / Nama"
                   aria-label="Cari NIM, Nama, atau Unit" value="<?= htmlspecialchars($search) ?>">
               </label>
               <button type="submit" hidden tabindex="-1" aria-hidden="true"></button>
@@ -368,13 +491,26 @@ if (isset($_GET['export'])) {
         <div class="fx-aktif" id="fxAktif" hidden></div>
 
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl" id="tblLaporan">
+            <colgroup>
+              <col style="width:15%">
+              <col style="width:13%">
+              <col style="width:24%">
+              <col style="width:17%">
+              <col style="width:31%">
+            </colgroup>
             <thead>
               <tr>
-                <th>Tanggal</th>
-                <th>Unit</th>
-                <th>Nomor Identitas</th>
-                <th>Kondisi</th>
+                <th class="sortable" data-type="num" aria-sort="none">
+                  <button type="button" class="sort-btn">Tanggal<svg class="sort-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button>
+                </th>
+                <th class="sortable c" data-type="text" aria-sort="none">
+                  <button type="button" class="sort-btn">Unit<svg class="sort-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button>
+                </th>
+                <th class="sortable" data-type="text" aria-sort="none">
+                  <button type="button" class="sort-btn">Nama<svg class="sort-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button>
+                </th>
+                <th class="c">Kondisi</th>
                 <th>Keterangan</th>
               </tr>
             </thead>
@@ -389,16 +525,16 @@ if (isset($_GET['export'])) {
                   );
                   ?>
                   <tr>
-                    <td data-label="Tanggal"><?= $tgl ?></td>
-                    <td data-label="Unit"><strong><?= htmlspecialchars($row['kode_qr']) ?></strong></td>
-                    <td data-label="Nomor Identitas"><?= htmlspecialchars($row['no_identitas']) ?></td>
-                    <td data-label="Kondisi"><span class="chip <?= $chip_class ?>"><?= $status_text ?></span></td>
-                    <td data-label="Keterangan"><?= !empty($row['keterangan']) ? htmlspecialchars($row['keterangan']) : '-' ?></td>
+                    <td class="tgl" data-label="Tanggal" data-v="<?= (int) $ts ?>"><?= $tgl ?></td>
+                    <td class="unit c" data-label="Unit"><?= htmlspecialchars($row['kode_qr']) ?></td>
+                    <td data-label="Nama" title="<?= htmlspecialchars($row['nama']) ?>"><?= htmlspecialchars($row['nama']) ?></td>
+                    <td class="c" data-label="Kondisi"><span class="chip <?= $chip_class ?>"><?= $status_text ?></span></td>
+                    <td class="ket" data-label="Keterangan"><?= !empty($row['keterangan']) ? htmlspecialchars($row['keterangan']) : '-' ?></td>
                   </tr>
                 <?php endforeach; ?>
               <?php else: ?>
-                <tr>
-                  <td colspan="5" style="text-align:center; color: var(--muted); padding: 30px;">Belum ada laporan kondisi.</td>
+                <tr class="row-kosong">
+                  <td colspan="5" class="c" style="color: var(--muted); padding: 30px;">Belum ada laporan kondisi.</td>
                 </tr>
               <?php endif; ?>
             </tbody>
@@ -428,6 +564,54 @@ if (isset($_GET['export'])) {
 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/logout-modal.js"></script>
+
+  <!-- ========== URUTKAN TABEL ========== -->
+  <script>
+    (function () {
+      'use strict';
+      var tabel = document.getElementById('tblLaporan');
+      if (!tabel) return;
+      var tbody = tabel.querySelector('tbody');
+      var semuaTh = Array.prototype.slice.call(tabel.querySelectorAll('thead th'));
+      var ths = semuaTh.filter(function (th) { return th.classList.contains('sortable'); });
+
+      function barisData() {
+        return Array.prototype.slice.call(tbody.querySelectorAll('tr:not(.row-kosong)'));
+      }
+      function teks(el) { return (el ? el.textContent : '').replace(/\s+/g, ' ').trim(); }
+
+      function urutkan(th, arah) {
+        var idx = semuaTh.indexOf(th);
+        var tipe = th.dataset.type;
+        var rows = barisData();
+        rows.sort(function (a, b) {
+          var ca = a.children[idx], cb = b.children[idx], hasil;
+          if (tipe === 'num') {
+            var na = parseFloat(ca.dataset.v), nb = parseFloat(cb.dataset.v);
+            if (isNaN(na)) na = 0;
+            if (isNaN(nb)) nb = 0;
+            hasil = na - nb;
+            if (hasil === 0) hasil = teks(ca).localeCompare(teks(cb), 'id', { numeric: true, sensitivity: 'base' });
+          } else {
+            hasil = teks(ca).localeCompare(teks(cb), 'id', { numeric: true, sensitivity: 'base' });
+          }
+          return arah === 'ascending' ? hasil : -hasil;
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+        ths.forEach(function (t) {
+          t.setAttribute('aria-sort', t === th ? arah : 'none');
+        });
+      }
+
+      ths.forEach(function (th) {
+        th.querySelector('.sort-btn').addEventListener('click', function () {
+          var arah = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+          urutkan(th, arah);
+        });
+      });
+    })();
+  </script>
+
   <script>
     // ---------- Ekspor ----------
     (function () {
