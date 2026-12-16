@@ -188,7 +188,7 @@
       data: { labels: [], datasets: [{ label: 'Kali dipinjam', data: [], backgroundColor: C.p, hoverBackgroundColor: C.pd, borderRadius: 6, maxBarThickness: 18 }] },
       options: {
         indexAxis: 'y',
-        layout: { padding: { right: 28 } },
+        layout: { padding: { top: 10, right: 40, bottom: 10, left: 20 } },
         plugins: { legend: { display: false }, tooltip: tooltip },
         scales: { x: { beginAtZero: true, grid: grid, border: { display: false }, ticks: { precision: 0, display: false } },
                   y: { grid: { display: false }, ticks: { autoSkip: false } } }
